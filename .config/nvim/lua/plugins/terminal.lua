@@ -6,7 +6,7 @@ return {
       { [[<c-t>]], desc = "Toggle terminal" },
   },
   opts = {
-    direction = "vertical",
+    direction = "horizontal",  -- NOTE: Was vertical
     size = function(term)
       local scaling = 0.4
       if term.direction == "horizontal" then
@@ -23,7 +23,7 @@ return {
       if vim.o.columns * scaling < min_width then
         term.direction = "horizontal"
       else
-        term.direction = "vertical"
+        term.direction = "horizontal"  -- NOTE: Was vertical
       end
     end,
     open_mapping = [[<c-t>]],

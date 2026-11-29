@@ -56,7 +56,10 @@ return {
           -- Make find_files work like git_files, but also show hidden and untracked files
           find_command = { "rg", "--files", "--hidden", "--glob", "!{.git,node_modules,venv,.venv}/*" },
         },
-        live_grep = { theme = "ivy" },
+        live_grep = {
+          theme = "ivy",
+          additional_args = { "--hidden", "--glob", "!**/{.git,node_modules,venv,.venv}/*" },
+        },
       },
       extensions = {
         project = {

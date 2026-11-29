@@ -1,50 +1,75 @@
 return {
   {
-    "CopilotC-Nvim/CopilotChat.nvim",
-    branch = "main",
+    "greggh/claude-code.nvim",
     dependencies = {
-      {
-        "zbirenbaum/copilot.lua",
-        cmd = "Copilot",
-        event = "InsertEnter",
-        config = function()
-          require("copilot").setup({
-            suggestion = { enabled = false },
-            panel = { enabled = false },
-            server_opts_overrides = {
-              settings = {
-                telemetry = {
-                  telemetryLevel = "off",
-                },
-              },
+      "nvim-lua/plenary.nvim", -- Required for git operations
+    },
+    config = function()
+      require("claude-code").setup({
+        window = {
+          position = "vertical",
+          split_ratio = 0.4,
+        },
+        -- Keymaps
+        keymaps = {
+          toggle = {
+            normal = "<C-,>",          -- Normal mode keymap for toggling Claude Code, false to disable
+            terminal = "<C-,>",        -- Terminal mode keymap for toggling Claude Code, false to disable
+            variants = {
+              continue = "<leader>aa", -- Normal mode keymap for Claude Code with continue flag
+              verbose = "<leader>av",  -- Normal mode keymap for Claude Code with verbose flag
             },
-          })
-        end,
-      },
-      { "nvim-lua/plenary.nvim" }, -- for curl, log and async functions
-      { "nvim-telescope/telescope.nvim" }, -- for help actions
-    },
-    opts = {
-      model = "claude-sonnet-4.5",
-      temperature = 0.1, -- Lower = focused, higher = creative
-      highlight_headers = false,
-    },
-    -- stylua: ignore
-    keys = {
-      { "<leader>aa", "<cmd>CopilotChatToggle<cr>",        desc = "Toggle Chat" },
-      { "<leader>ac", "<cmd>CopilotChatCommit<cr>",        desc = "Generate Commit Message" },
-      { "<leader>ad", "<cmd>CopilotChatDocs<cr>",          desc = "Generate Documentation" },
-      { "<leader>ae", "<cmd>CopilotChatExplain<cr>",       desc = "Explain Code" },
-      { "<leader>af", "<cmd>CopilotChatFix<cr>",           desc = "Fix Diagnostic" },
-      { "<leader>am", "<cmd>CopilotChatModels<cr>",        desc = "Select Models" },
-      { "<leader>an", "<cmd>CopilotChatBetterNamings<cr>", desc = "Better Naming" },
-      { "<leader>ao", "<cmd>CopilotChatOptimize<cr>",      desc = "Optimize Code" },
-      { "<leader>at", "<cmd>CopilotChatTests<cr>",         desc = "Generate Tests" },
-      { "<leader>ar", "<cmd>CopilotChatReview<cr>",        desc = "Review Code" },
-      { "<leader>aR", "<cmd>CopilotChatRefactor<cr>",      desc = "Refactor Code" },
-      { "<leader>as", "<cmd>CopilotChatReview<cr>",        desc = "Save Session" },
-    },
+          },
+        },
+      })
+    end,
   },
+  -- {
+  --   "CopilotC-Nvim/CopilotChat.nvim",
+  --   branch = "main",
+  --   dependencies = {
+  --     {
+  --       "zbirenbaum/copilot.lua",
+  --       cmd = "Copilot",
+  --       event = "InsertEnter",
+  --       config = function()
+  --         require("copilot").setup({
+  --           suggestion = { enabled = false },
+  --           panel = { enabled = false },
+  --           server_opts_overrides = {
+  --             settings = {
+  --               telemetry = {
+  --                 telemetryLevel = "off",
+  --               },
+  --             },
+  --           },
+  --         })
+  --       end,
+  --     },
+  --     { "nvim-lua/plenary.nvim" }, -- for curl, log and async functions
+  --     { "nvim-telescope/telescope.nvim" }, -- for help actions
+  --   },
+  --   opts = {
+  --     model = "claude-sonnet-4.5",
+  --     temperature = 0.1, -- Lower = focused, higher = creative
+  --     highlight_headers = false,
+  --   },
+  --   -- stylua: ignore
+  --   keys = {
+  --     { "<leader>aa", "<cmd>CopilotChatToggle<cr>",        desc = "Toggle Chat" },
+  --     { "<leader>ac", "<cmd>CopilotChatCommit<cr>",        desc = "Generate Commit Message" },
+  --     { "<leader>ad", "<cmd>CopilotChatDocs<cr>",          desc = "Generate Documentation" },
+  --     { "<leader>ae", "<cmd>CopilotChatExplain<cr>",       desc = "Explain Code" },
+  --     { "<leader>af", "<cmd>CopilotChatFix<cr>",           desc = "Fix Diagnostic" },
+  --     { "<leader>am", "<cmd>CopilotChatModels<cr>",        desc = "Select Models" },
+  --     { "<leader>an", "<cmd>CopilotChatBetterNamings<cr>", desc = "Better Naming" },
+  --     { "<leader>ao", "<cmd>CopilotChatOptimize<cr>",      desc = "Optimize Code" },
+  --     { "<leader>at", "<cmd>CopilotChatTests<cr>",         desc = "Generate Tests" },
+  --     { "<leader>ar", "<cmd>CopilotChatReview<cr>",        desc = "Review Code" },
+  --     { "<leader>aR", "<cmd>CopilotChatRefactor<cr>",      desc = "Refactor Code" },
+  --     { "<leader>as", "<cmd>CopilotChatReview<cr>",        desc = "Save Session" },
+  --   },
+  -- },
   {
     "hrsh7th/nvim-cmp",
     event = "InsertEnter",

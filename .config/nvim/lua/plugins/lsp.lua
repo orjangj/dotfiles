@@ -1,4 +1,3 @@
--- TODO: look into https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim
 return {
   {
     "neovim/nvim-lspconfig",
@@ -7,6 +6,7 @@ return {
       { "mason-org/mason.nvim" },
       { "mason-org/mason-lspconfig.nvim", tag = "v1.32.0" },
       { "jay-babu/mason-nvim-dap.nvim" },
+      { "WhoIsSethDaniel/mason-tool-installer.nvim" },
       {
         "folke/lazydev.nvim",
         ft = "lua",
@@ -17,7 +17,7 @@ return {
       { "folke/trouble.nvim" },
       {
         "j-hui/fidget.nvim",
-        tag = "v1.4.5",
+        tag = "v1.6.1",
         opts = {
           integration = {
             ["nvim-tree"] = {
@@ -105,6 +105,11 @@ return {
       require("mason-nvim-dap").setup({
         ensure_installed = { "codelldb" },
         automatic_installation = true,
+      })
+      -- none-ls formatters not packaged in Fedora (the workstation playbook
+      -- installs the rest: tree-sitter-cli, hadolint, ruff, pytest, coverage)
+      require("mason-tool-installer").setup({
+        ensure_installed = { "prettier", "stylua", "cmakelang" },
       })
 
       local capabilities = nil
