@@ -39,7 +39,17 @@ alias reload='exec $SHELL -l'
 
 # This need some more customization (not sure what I want yet)
 #alias du="du -S | sort -n -r | less -F"
+alias dsize='du -ah --max-depth=1 --apparent-size | sort -h'
 alias df='df -h'
+
+dusage() {
+  if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    # Inside a git repo: exclude whatever .gitignore ignores, plus .git itself
+    du -Sh --exclude=.git -X <(git ls-files -oi --exclude-standard --directory | sed 's:/$::') "$@"
+  else
+    du -Sh "$@"
+  fi | sort -hr | less -F
+}
 
 # Navigation aliases
 # -----------------------------------------------------------------------------

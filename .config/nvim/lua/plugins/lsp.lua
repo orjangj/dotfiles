@@ -110,6 +110,9 @@ return {
       -- installs the rest: tree-sitter-cli, hadolint, ruff, pytest, coverage)
       require("mason-tool-installer").setup({
         ensure_installed = { "prettier", "stylua", "cmakelang" },
+        -- The names above are Mason package names. The lspconfig name mapping
+        -- expects mason-lspconfig v2 and fails with the pinned v1.32.0.
+        integrations = { ["mason-lspconfig"] = false },
       })
 
       local capabilities = nil
