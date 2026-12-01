@@ -1,9 +1,7 @@
 return {
     -- {{{ Gitsigns
     {
-        -- TODO: detached work tree, and integrations with other plugins
         "lewis6991/gitsigns.nvim",
-        commit = "d6a3bf0b36b7e0f09e39f738f9f87ab1e3c450dc", -- NOTE: See https://github.com/lewis6991/gitsigns.nvim/issues/1020
         event = { "BufReadPost", "BufNewFile" },
         init = function()
             local augroup = vim.api.nvim_create_augroup
@@ -32,25 +30,24 @@ return {
       { "<leader>gb", "<cmd>Telescope git_branches<cr>",                              desc = "Checkout branch" },
       { "<leader>gc", "<cmd>Telescope git_commits<cr>",                               desc = "Checkout commit" },
       { "<leader>gd", function() require('gitsigns').diffthis("HEAD") end,            desc = "Show Diff" },
-      { "<leader>gj", function() require('gitsigns').next_hunk() end,                 desc = "Next Hunk" },
-      { "<leader>gk", function() require('gitsigns').prev_hunk() end,                 desc = "Prev Hunk" },
+      { "<leader>gj", function() require('gitsigns').nav_hunk("next") end,            desc = "Next Hunk" },
+      { "<leader>gk", function() require('gitsigns').nav_hunk("prev") end,            desc = "Prev Hunk" },
       { "<leader>gl", function() require('gitsigns').blame_line() end,                desc = "Blame Line" },
       { "<leader>gL", function() require('gitsigns').toggle_current_line_blame() end, desc = "Blame Toggle" },
       { "<leader>go", "<cmd>Telescope git_status<cr>",                                desc = "Open changed file" },
       { "<leader>gp", function() require('gitsigns').preview_hunk() end,              desc = "Preview Hunk" },
       { "<leader>gr", function() require('gitsigns').reset_hunk() end,                desc = "Reset Hunk" },
       { "<leader>gR", function() require('gitsigns').reset_buffer() end,              desc = "Reset Buffer" },
-      { "<leader>gs", function() require('gitsigns').stage_hunk() end,                desc = "Stage Hunk" },
+      { "<leader>gs", function() require('gitsigns').stage_hunk() end,                desc = "Stage/unstage Hunk" },
       { "<leader>gS", function() require('gitsigns').stage_buffer() end,              desc = "Stage buffer" },
-      { "<leader>gu", function() require('gitsigns').undo_stage_hunk() end,           desc = "Undo Stage Hunk" },
       { "<leader>gU", function() require('gitsigns').reset_buffer_index() end,        desc = "Undo Stage Buffer" },
     },
         opts = {
             signs = {
                 add = { text = "│" },
                 change = { text = "│" },
-                delete = { text = "契" },
-                topdelete = { text = "契" },
+                delete = { text = "_" },
+                topdelete = { text = "‾" },
                 changedelete = { text = "│" },
                 untracked = { text = "┆" },
             },
@@ -59,7 +56,6 @@ return {
             linehl = false, -- Toggle with `:Gitsigns toggle_linehl`
             word_diff = false, -- Toggle with `:Gitsigns toggle_word_diff`
             watch_gitdir = {
-                interval = 1000,
                 follow_files = true,
             },
             attach_to_untracked = true,
@@ -70,9 +66,7 @@ return {
                 delay = 50,
                 ignore_whitespace = false,
             },
-            current_line_blame_formatter_opts = {
-                relative_time = false,
-            },
+            current_line_blame_formatter = "<author>, <author_time:%Y-%m-%d> - <summary>",
             sign_priority = 6,
             update_debounce = 100,
             status_formatter = nil, -- Use default
@@ -84,9 +78,6 @@ return {
                 relative = "cursor",
                 row = 0,
                 col = 1,
-            },
-            yadm = {
-                enable = false,
             },
         },
     },
