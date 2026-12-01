@@ -16,6 +16,7 @@ IFS=$'\n\t'
 CCS_VERSION="${CCS_VERSION:-1240}"
 CCS_HOME="${HOME}/ti/ccs${CCS_VERSION}/ccs"
 CCS_WORKSPACE=${CCS_WORKSPACE:-out}
+CCS_IMPORT_DEPTH=${CCS_IMPORT_DEPTH:-2}
 
 CCS_USAGE="
 Usage: ccs <subcommand> [options]
@@ -34,6 +35,7 @@ Options:
 Environment variables:
     CCS_VERSION      CCS version to use (default: 1240)
     CCS_WORKSPACE    CCS workspace to use (default: ./out)
+    CCS_IMPORT_DEPTH Maximum directory depth to search for projectspecs (default: 2)
 "
 
 ###############################################################################
@@ -190,7 +192,7 @@ Options:
     shift $((OPTIND - 1))
 
     if _blank_item "${projectspec}"; then
-        mapfile -t specs < <(find . -type f -name "*.projectspec" -printf "%P\n")
+        mapfile -t specs < <(find . -maxdepth "${CCS_IMPORT_DEPTH}" -type f -name "*.projectspec" -printf "%P\n")
 
         if _blank_array specs; then
             echo "${usage}"
