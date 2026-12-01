@@ -1,0 +1,13 @@
+# Workaround: copy of the hyprland-session.target Hyprland ships. Its build
+# installs it to /usr/lib64/systemd/user, which systemd never searches, so the
+# plain "Hyprland" session never activates graphical-session.target, which
+# portals and other session services require. Started from autostart.lua,
+# stopped by the power menu's logout. Delete this file once fixed:
+# https://github.com/hyprwm/Hyprland/discussions/16312
+[Unit]
+Description=Hyprland session
+Documentation=man:systemd.special(7)
+BindsTo=graphical-session.target
+Wants=graphical-session-pre.target
+After=graphical-session-pre.target
+PropagatesStopTo=graphical-session.target

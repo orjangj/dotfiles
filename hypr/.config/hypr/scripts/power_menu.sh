@@ -8,6 +8,9 @@ case $selected in
   lock)
     hyprlock ;;
   logout)
+    # Stop session services (portals) with the session: Hyprland does not stop
+    # the target on exit yet (https://github.com/hyprwm/Hyprland/pull/17098)
+    systemctl --user stop hyprland-session.target
     hyprctl dispatch 'hl.dsp.exit()' ;;
   suspend)
     exec systemctl suspend ;;
