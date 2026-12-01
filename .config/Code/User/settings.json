@@ -1,8 +1,0 @@
-{
-    "explorer.confirmDelete": false,
-    "explorer.confirmDragAndDrop": false,
-    "redhat.telemetry.enabled": false,
-    "window.zoomLevel": 1,
-    "workbench.colorTheme": "Nord",
-    "glassit.alpha": 220
-}
