@@ -24,52 +24,6 @@ return {
             })
         end,
     },
-    -- {
-    --   "CopilotC-Nvim/CopilotChat.nvim",
-    --   branch = "main",
-    --   dependencies = {
-    --     {
-    --       "zbirenbaum/copilot.lua",
-    --       cmd = "Copilot",
-    --       event = "InsertEnter",
-    --       config = function()
-    --         require("copilot").setup({
-    --           suggestion = { enabled = false },
-    --           panel = { enabled = false },
-    --           server_opts_overrides = {
-    --             settings = {
-    --               telemetry = {
-    --                 telemetryLevel = "off",
-    --               },
-    --             },
-    --           },
-    --         })
-    --       end,
-    --     },
-    --     { "nvim-lua/plenary.nvim" }, -- for curl, log and async functions
-    --     { "nvim-telescope/telescope.nvim" }, -- for help actions
-    --   },
-    --   opts = {
-    --     model = "claude-sonnet-4.5",
-    --     temperature = 0.1, -- Lower = focused, higher = creative
-    --     highlight_headers = false,
-    --   },
-    --   -- stylua: ignore
-    --   keys = {
-    --     { "<leader>aa", "<cmd>CopilotChatToggle<cr>",        desc = "Toggle Chat" },
-    --     { "<leader>ac", "<cmd>CopilotChatCommit<cr>",        desc = "Generate Commit Message" },
-    --     { "<leader>ad", "<cmd>CopilotChatDocs<cr>",          desc = "Generate Documentation" },
-    --     { "<leader>ae", "<cmd>CopilotChatExplain<cr>",       desc = "Explain Code" },
-    --     { "<leader>af", "<cmd>CopilotChatFix<cr>",           desc = "Fix Diagnostic" },
-    --     { "<leader>am", "<cmd>CopilotChatModels<cr>",        desc = "Select Models" },
-    --     { "<leader>an", "<cmd>CopilotChatBetterNamings<cr>", desc = "Better Naming" },
-    --     { "<leader>ao", "<cmd>CopilotChatOptimize<cr>",      desc = "Optimize Code" },
-    --     { "<leader>at", "<cmd>CopilotChatTests<cr>",         desc = "Generate Tests" },
-    --     { "<leader>ar", "<cmd>CopilotChatReview<cr>",        desc = "Review Code" },
-    --     { "<leader>aR", "<cmd>CopilotChatRefactor<cr>",      desc = "Refactor Code" },
-    --     { "<leader>as", "<cmd>CopilotChatReview<cr>",        desc = "Save Session" },
-    --   },
-    -- },
     {
         "hrsh7th/nvim-cmp",
         event = "InsertEnter",
@@ -77,14 +31,6 @@ return {
             "hrsh7th/cmp-nvim-lsp",
             { "hrsh7th/cmp-buffer" },
             { "hrsh7th/cmp-path" },
-            { "hrsh7th/cmp-nvim-lua" },
-            { "hrsh7th/cmp-cmdline" },
-            {
-                "zbirenbaum/copilot-cmp",
-                config = function()
-                    require("copilot_cmp").setup()
-                end,
-            },
         },
         config = function()
             local cmp = require("cmp")
@@ -101,11 +47,10 @@ return {
                     documentation = cmp.config.window.bordered(),
                 },
                 sources = cmp.config.sources({
-                    { name = "copilot" },
+                    { name = "lazydev", group_index = 0 }, -- Neovim Lua API, from lazydev.nvim
                     { name = "nvim_lsp" },
                     { name = "path" },
                     { name = "buffer" },
-                    { name = "nvim_lua" },
                 }),
                 formatting = {
                     expandable_indicator = true,
@@ -114,7 +59,7 @@ return {
                         vim_item.menu = ({
                             buffer = "[Buffer]",
                             nvim_lsp = "[LSP]",
-                            nvim_lua = "[Lua]",
+                            lazydev = "[Lua]",
                             path = "[Path]",
                             spell = "[Spell]",
                         })[entry.source.name]

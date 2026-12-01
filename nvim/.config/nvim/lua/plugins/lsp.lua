@@ -4,8 +4,6 @@ return {
         event = { "BufReadPre", "BufNewFile" },
         dependencies = {
             { "mason-org/mason.nvim" },
-            { "mason-org/mason-lspconfig.nvim", tag = "v1.32.0" },
-            { "jay-babu/mason-nvim-dap.nvim" },
             { "WhoIsSethDaniel/mason-tool-installer.nvim" },
             {
                 "folke/lazydev.nvim",
@@ -18,13 +16,7 @@ return {
             {
                 "j-hui/fidget.nvim",
                 tag = "v1.6.1",
-                opts = {
-                    integration = {
-                        ["nvim-tree"] = {
-                            enable = false,
-                        },
-                    },
-                },
+                opts = {},
             },
         },
     -- stylua: ignore
@@ -34,7 +26,7 @@ return {
       { "<leader>ld", "<cmd>Telescope diagnostics bufnr=0 previewer=false<cr>",   desc = "Buffer Diagnostics" },
       { "<leader>lD", "<cmd>Telescope diagnostics<cr>",                           desc = "Workspace Diagnostics" },
       { "<leader>lf", function() vim.lsp.buf.format({ async = true }) end,        desc = "Format Buffer" },
-      { "<leader>li", "<cmd>LspInfo<cr>",                                         desc = "List LSP Clients" },
+      { "<leader>li", "<cmd>checkhealth vim.lsp<cr>",                             desc = "List LSP Clients" },
       { "<leader>lI", "<cmd>Mason<cr>",                                           desc = "LSP Installer" },
       { "<leader>lj", function() vim.diagnostic.jump({ count = 1, float = true }) end, desc = "Next Diagnostic" },
       { "<leader>lk", function() vim.diagnostic.jump({ count = -1, float = true }) end, desc = "Prev Diagnostic" },
@@ -63,29 +55,33 @@ return {
                 -- cmake = {},
                 -- cpptools = {}, -- TODO: Check it out
                 lua_ls = {
-                    Lua = {
-                        runtime = {
-                            version = "LuaJIT",
-                        },
-                        diagnostics = {
-                            globals = { "vim", "describe", "it" },
-                        },
-                        telemetry = { enable = false },
-                        workspace = {
-                            library = { vim.env.VIMRUNTIME },
-                            checkThirdParty = false,
+                    settings = {
+                        Lua = {
+                            runtime = {
+                                version = "LuaJIT",
+                            },
+                            diagnostics = {
+                                globals = { "vim", "describe", "it" },
+                            },
+                            telemetry = { enable = false },
+                            workspace = {
+                                library = { vim.env.VIMRUNTIME },
+                                checkThirdParty = false,
+                            },
                         },
                     },
                 },
                 ruff = {},
                 pyright = {
-                    python = {
-                        analysis = {
-                            typeCheckingMode = "strict", -- Change to "strict" for intense typing
-                            autoSearchPaths = true,
-                            useLibraryCodeForTypes = true,
-                            -- This helps autocompleting the parentheses and arguments
-                            autoImportCompletions = true,
+                    settings = {
+                        python = {
+                            analysis = {
+                                typeCheckingMode = "strict", -- Change to "strict" for intense typing
+                                autoSearchPaths = true,
+                                useLibraryCodeForTypes = true,
+                                -- This helps autocompleting the parentheses and arguments
+                                autoImportCompletions = true,
+                            },
                         },
                     },
                 },
@@ -93,26 +89,19 @@ return {
 
             -- Append: a project's own tools (venv, direnv) and system binaries win over Mason's
             require("mason").setup({ PATH = "append", ui = { border = "rounded" } })
-            require("mason-lspconfig").setup({
-                ensure_installed = {
-                    "bashls",
-                    -- "cmake",
-                    "lua_ls",
-                    "pyright",
-                },
-                automatic_installation = true,
-            })
-            require("mason-nvim-dap").setup({
-                ensure_installed = { "codelldb" },
-                automatic_installation = true,
-            })
-            -- none-ls formatters not packaged in Fedora (the workstation playbook
-            -- installs the rest: tree-sitter-cli, hadolint, ruff, pytest, coverage)
+            -- Mason package names for tools not packaged in Fedora (the workstation
+            -- playbook installs the rest: clangd, ruff, tree-sitter-cli, hadolint,
+            -- pytest, coverage). Servers are enabled below with vim.lsp.enable.
             require("mason-tool-installer").setup({
-                ensure_installed = { "prettier", "stylua", "cmakelang" },
-                -- The names above are Mason package names. The lspconfig name mapping
-                -- expects mason-lspconfig v2 and fails with the pinned v1.32.0.
-                integrations = { ["mason-lspconfig"] = false },
+                ensure_installed = {
+                    "bash-language-server",
+                    "lua-language-server",
+                    "pyright",
+                    "codelldb",
+                    "prettier",
+                    "stylua",
+                    "cmakelang",
+                },
             })
 
             local capabilities = nil
@@ -132,8 +121,7 @@ return {
             -- note: diagnostics are not exclusive to lsp servers
             -- so these can be global keybindings
             vim.keymap.set("n", "gl", "<cmd>lua vim.diagnostic.open_float()<cr>")
-            vim.keymap.set("n", "[d", "<cmd>lua vim.diagnostic.goto_prev()<cr>")
-            vim.keymap.set("n", "]d", "<cmd>lua vim.diagnostic.goto_next()<cr>")
+            -- [d and ]d are Neovim defaults (0.11+)
 
             vim.api.nvim_create_autocmd("LspAttach", {
                 desc = "LSP actions",

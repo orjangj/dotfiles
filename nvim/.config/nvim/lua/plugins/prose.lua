@@ -1,9 +1,13 @@
 return {
     {
-        "iamcco/markdown-preview.nvim",
-        cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-        ft = { "markdown" },
-        build = ":call mkdp#util#install()",
+        -- Browser preview with live reload, Mermaid and KaTeX; pure Lua, no Node
+        "brianhuster/live-preview.nvim",
+        dependencies = { "nvim-telescope/telescope.nvim" },
+        cmd = "LivePreview",
+        keys = {
+            { "<leader>mp", "<cmd>LivePreview start<cr>", desc = "Markdown preview (browser)" },
+            { "<leader>mP", "<cmd>LivePreview close<cr>", desc = "Close markdown preview" },
+        },
     },
     {
         "MeanderingProgrammer/render-markdown.nvim",
@@ -12,7 +16,7 @@ return {
             "nvim-tree/nvim-web-devicons",
         },
         opts = {
-            file_types = { "markdown", "copilot-chat" },
+            file_types = { "markdown" },
             heading = {
                 sign = false,
             },
@@ -22,6 +26,6 @@ return {
                 highlight_language = "Comment",
             },
         },
-        ft = { "markdown", "copilot-chat" },
+        ft = { "markdown" },
     },
 }

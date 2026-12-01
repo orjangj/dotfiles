@@ -6,6 +6,7 @@ local languages = {
     "css",
     "diff",
     "dockerfile",
+    "groovy",
     "doxygen",
     "html",
     "javascript",
@@ -20,7 +21,6 @@ local languages = {
     "meson",
     "python",
     "query",
-    "rasi",
     "regex",
     "rst",
     "rust",
@@ -30,6 +30,8 @@ local languages = {
     "xml",
     "yaml",
 }
+
+vim.filetype.add({ filename = { Jenkinsfile = "groovy" } })
 
 vim.api.nvim_create_autocmd("FileType", {
     pattern = languages,
@@ -41,16 +43,11 @@ vim.api.nvim_create_autocmd("FileType", {
 return {
     {
         "nvim-treesitter/nvim-treesitter",
-        dependencies = {
-            { "nvim-lua/plenary.nvim" },
-        },
-        event = { "BufReadPost", "BufNewFile" },
-        cmd = { "TSInstall", "TSBufEnable", "TSBufDisable", "TSModuleInfo" },
+        branch = "main",
         build = ":TSUpdate",
-        lazy = false,
+        lazy = false, -- the main branch does not support lazy-loading
         config = function()
             require("nvim-treesitter").install(languages)
         end,
     },
-    { "martinda/Jenkinsfile-vim-syntax", ft = "Jenkinsfile" },
 }

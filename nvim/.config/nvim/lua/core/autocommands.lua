@@ -22,7 +22,6 @@ autocmd("FileType", {
         "fugitive",
         "git",
         "help",
-        "lspinfo",
         "man",
         "neotest-output",
         "neotest-output-panel",

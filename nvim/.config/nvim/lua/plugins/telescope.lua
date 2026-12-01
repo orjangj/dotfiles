@@ -2,13 +2,11 @@ return {
     "nvim-telescope/telescope.nvim",
     version = "v0.2.1",
     dependencies = {
-        { "nvim-lua/popup.nvim" },
         { "nvim-lua/plenary.nvim" },
         { "nvim-treesitter/nvim-treesitter" },
         -- Extensions
         { "nvim-telescope/telescope-frecency.nvim" },
         { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
-        { "nvim-telescope/telescope-media-files.nvim" },
         { "nvim-telescope/telescope-project.nvim" },
         { "nvim-telescope/telescope-symbols.nvim" },
         { "nvim-telescope/telescope-ui-select.nvim" },
@@ -77,7 +75,6 @@ return {
         telescope.setup(opts)
         telescope.load_extension("frecency")
         telescope.load_extension("fzf")
-        telescope.load_extension("media_files")
         telescope.load_extension("project")
         telescope.load_extension("ui-select")
     end,

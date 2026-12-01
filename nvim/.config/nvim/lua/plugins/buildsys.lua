@@ -11,7 +11,7 @@ return {
             { "<leader>bf", "<cmd>Telescope cmake_tools<cr>", desc = "CMake Project Files" }, -- TODO: load extension?
             { "<leader>bt", "<cmd>CMakeRunTest<cr>", desc = "Run CTest" },
             { "<leader>bs", "<cmd>CMakeSettings<cr>", desc = "CMake Settings" },
-            { "<leader>bs", "<cmd>CMakeSelectConfigurePreset<cr>", desc = "Select Configure Preset" },
+            { "<leader>bp", "<cmd>CMakeSelectConfigurePreset<cr>", desc = "Select Configure Preset" },
         },
         config = function()
             require("cmake-tools").setup({
