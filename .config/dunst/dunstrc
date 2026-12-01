@@ -33,7 +33,7 @@
 
     ### Text ###
 
-    font = Fira Sans 10
+    font = Ubuntu Nerd Font 10
     line_height = 0
     markup = full
     format = "<b>%s</b>\n%b"
