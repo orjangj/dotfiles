@@ -68,4 +68,4 @@ Nord palette is used consistently throughout (`conf/colors.lua`). Key values:
 
 ## Window Rules
 
-Defined in `conf/window.lua`. Currently floating: `btop`, `nnn`, `todo`, `keybindings` (foot titles), Volume Control, file dialogs, update windows, VNC, FortiClient. QEMU and virt-viewer windows go to workspace 4, Slack to workspace 3.
+Defined in `conf/window.lua`. Currently floating: `btop`, `todo`, `keybindings` (foot titles), Volume Control, file dialogs, update windows, VNC, FortiClient. QEMU and virt-viewer windows go to workspace 4, Slack to workspace 3.

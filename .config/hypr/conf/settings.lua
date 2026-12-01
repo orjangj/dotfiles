@@ -12,7 +12,7 @@ s.screenshot = [[grim -g "$(slurp)" - | swappy -f -]]
 s.screenlock = "hyprlock"
 
 s.editor     = s.terminal .. [[ --title nvim -- ]] .. s.shell .. [[ -i -c "cd ~/projects/git; cd \$(ls | fzf --no-height --reverse --select-1 --exit-0 --preview 'tree -C {} | head -200'); nvim"]]
-s.filemngr   = s.terminal .. [[ --title nnn -- ]] .. s.shell .. [[ -i -c "nnn -P 'p'"]]
+s.filemngr   = "thunar"
 s.todo       = s.terminal .. [[ --title todo -- ]] .. s.shell .. [[ -i -c "nvim -c ':cd ~/notes' -c ':edit ~/notes/todo.md'"]]
 s.btop       = s.terminal .. [[ --title btop -- ]] .. s.shell .. [[ -i -c "btop"]]
 s.hyprconfig = s.terminal .. [[ --title hyprcfg -- ]] .. s.shell .. [[ -i -c "cd ~/.config/hypr; nvim"]]

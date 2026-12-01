@@ -54,11 +54,3 @@ if type fzf &> /dev/null; then
   export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window down:3:hidden:wrap --bind '?:toggle-preview'"
   export FZF_ALT_C_OPTS="--select-1 --exit-0 --preview 'tree -C {} | head -200'"
 fi
-
-if type nnn &> /dev/null; then
-  export NNN_OPTS="HP"
-  export NNN_FCOLORS="0B0B04060006060009060B06"
-  export NNN_FIFO="/tmp/nnn.fifo"
-  export NNN_PLUG="p:preview-tui;d:fzcd"
-  export NNN_SPLIT="v"
-fi
