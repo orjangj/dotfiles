@@ -91,11 +91,11 @@ return {
         },
       }
 
-      require("mason").setup({ ui = { border = "rounded" } })
+      -- Append: a project's own tools (venv, direnv) and system binaries win over Mason's
+      require("mason").setup({ PATH = "append", ui = { border = "rounded" } })
       require("mason-lspconfig").setup({
         ensure_installed = {
           "bashls",
-          "clangd@19.1.2",
           -- "cmake",
           "lua_ls",
           "pyright",
@@ -201,6 +201,7 @@ return {
           -- diagnostics.cmake_lint,
           diagnostics.hadolint.with({ extra_args = { "--ignore", "DL3008" } }),
           formatting.prettier.with({
+            prefer_local = "node_modules/.bin",
             filetypes = {
               "json",
               "yaml",
@@ -210,8 +211,10 @@ return {
             },
           }),
           -- formatting.black.with({ extra_args = { "--fast", "--line-length", "100" } }),
-          formatting.stylua.with({ extra_args = { "--indent-type", "Spaces", "--indent-width", "2" } }),
-          formatting.cmake_format.with({ extra_args = { "--line-width", "120" } }),
+          -- Style comes from the project config, else ~/.config/stylua/stylua.toml (stylua package)
+          formatting.stylua,
+          -- Style comes from the project config (.cmake-format.yaml), else defaults
+          formatting.cmake_format,
         },
       })
     end,
