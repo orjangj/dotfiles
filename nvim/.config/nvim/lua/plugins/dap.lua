@@ -2,7 +2,7 @@ return {
     "mfussenegger/nvim-dap",
     dependencies = {
         { "rcarriga/nvim-dap-ui" },
-        { "nvim-neotest/nvim-nio" }, -- nvim-dap-ui dependency
+        { "nvim-neotest/nvim-nio", version = "*" }, -- nvim-dap-ui dependency
         { "theHamsta/nvim-dap-virtual-text" },
     },
   -- stylua: ignore

@@ -2,6 +2,7 @@ return {
     -- {{{ Gitsigns
     {
         "lewis6991/gitsigns.nvim",
+        version = "*",
         event = { "BufReadPost", "BufNewFile" },
         init = function()
             local augroup = vim.api.nvim_create_augroup

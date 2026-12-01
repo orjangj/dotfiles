@@ -1,11 +1,11 @@
 return {
     "nvim-telescope/telescope.nvim",
-    version = "v0.2.1",
+    version = "*",
     dependencies = {
         { "nvim-lua/plenary.nvim" },
         { "nvim-treesitter/nvim-treesitter" },
         -- Extensions
-        { "nvim-telescope/telescope-frecency.nvim" },
+        { "nvim-telescope/telescope-frecency.nvim", version = "*" },
         { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
         { "nvim-telescope/telescope-project.nvim" },
         { "nvim-telescope/telescope-symbols.nvim" },

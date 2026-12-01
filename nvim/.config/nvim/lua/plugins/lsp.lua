@@ -1,21 +1,23 @@
 return {
     {
         "neovim/nvim-lspconfig",
+        version = "*",
         event = { "BufReadPre", "BufNewFile" },
         dependencies = {
-            { "mason-org/mason.nvim" },
+            { "mason-org/mason.nvim", version = "*" },
             { "WhoIsSethDaniel/mason-tool-installer.nvim" },
             {
                 "folke/lazydev.nvim",
+                version = "*",
                 ft = "lua",
                 opts = {
                     library = { "neotest", "nvim-treesitter", "plenary.nvim" },
                 },
             },
-            { "folke/trouble.nvim" },
+            { "folke/trouble.nvim", version = "*" },
             {
                 "j-hui/fidget.nvim",
-                tag = "v1.6.1",
+                version = "*",
                 opts = {},
             },
         },

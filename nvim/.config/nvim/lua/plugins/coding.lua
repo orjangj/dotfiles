@@ -13,6 +13,7 @@ return {
     },
     {
         "lukas-reineke/indent-blankline.nvim",
+        version = "*",
         event = { "BufReadPre", "BufNewFile" },
         main = "ibl",
         opts = {
@@ -29,6 +30,7 @@ return {
     },
     {
         "folke/todo-comments.nvim",
+        version = "*",
         event = { "BufReadPre", "BufNewFile" },
         dependencies = { "nvim-lua/plenary.nvim" },
         keys = {

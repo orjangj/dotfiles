@@ -2,7 +2,6 @@ return {
     -- {{{ Dashboard
     {
         "goolord/alpha-nvim",
-        -- commit = "a35468cd72645dbd52c0624ceead5f301c566dff",
         event = "VimEnter",
         dependencies = {
             "nvim-tree/nvim-web-devicons",
@@ -58,6 +57,7 @@ return {
     -- {{{ Tab/Bufferline
     {
         "akinsho/bufferline.nvim",
+        version = "*",
         event = { "BufReadPre", "BufNewFile" },
         dependencies = {
             "nvim-tree/nvim-web-devicons",
@@ -269,6 +269,7 @@ return {
     -- {{{ Explorer
     {
         "stevearc/oil.nvim",
+        version = "*",
         dependencies = { "nvim-tree/nvim-web-devicons" },
         cmd = { "Oil" },
         init = function()
@@ -312,7 +313,7 @@ return {
     -- {{{ Notifications
     {
         "rcarriga/nvim-notify",
-        tag = "v3.14.1",
+        version = "*",
         event = "VimEnter",
         config = function()
             vim.notify = require("notify")
@@ -322,6 +323,7 @@ return {
     -- {{{ Which-key
     {
         "folke/which-key.nvim",
+        version = "*",
         event = "VeryLazy",
         keys = { "<leader>", "<c-r>", '"', "'", "`", "c", "v", "g" },
         dependencies = {
