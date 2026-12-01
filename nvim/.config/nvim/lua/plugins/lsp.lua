@@ -14,7 +14,7 @@ return {
                     library = { "neotest", "nvim-treesitter", "plenary.nvim" },
                 },
             },
-            { "folke/trouble.nvim", version = "*" },
+            "folke/trouble.nvim", -- rolling: v3.7.1 predates the nvim 0.12 decoration provider fixes (#656, #661),
             {
                 "j-hui/fidget.nvim",
                 version = "*",
@@ -27,7 +27,6 @@ return {
       { "<leader>lA", function() vim.lsp.codelens.run() end,                      desc = "CodeLens Action" },
       { "<leader>ld", "<cmd>Telescope diagnostics bufnr=0 previewer=false<cr>",   desc = "Buffer Diagnostics" },
       { "<leader>lD", "<cmd>Telescope diagnostics<cr>",                           desc = "Workspace Diagnostics" },
-      { "<leader>lf", function() vim.lsp.buf.format({ async = true }) end,        desc = "Format Buffer" },
       { "<leader>li", "<cmd>checkhealth vim.lsp<cr>",                             desc = "List LSP Clients" },
       { "<leader>lI", "<cmd>Mason<cr>",                                           desc = "LSP Installer" },
       { "<leader>lj", function() vim.diagnostic.jump({ count = 1, float = true }) end, desc = "Next Diagnostic" },
@@ -141,7 +140,9 @@ return {
                     vim.keymap.set("n", "gr", "<cmd>lua vim.lsp.buf.references()<cr>", opts)
                     vim.keymap.set("n", "gs", "<cmd>lua vim.lsp.buf.signature_help({ border = 'rounded' })<cr>", opts)
                     vim.keymap.set("n", "<F2>", "<cmd>lua vim.lsp.buf.rename()<cr>", opts)
-                    vim.keymap.set({ "n", "x" }, "<F3>", "<cmd>lua vim.lsp.buf.format({async = true})<cr>", opts)
+                    vim.keymap.set({ "n", "x" }, "<F3>", function()
+                        require("conform").format({ async = true })
+                    end, opts)
                     vim.keymap.set("n", "<F4>", "<cmd>lua vim.lsp.buf.code_action()<cr>", opts)
                 end,
             })
@@ -161,52 +162,6 @@ return {
             })
 
             require("trouble").setup()
-        end,
-    },
-    {
-        "nvimtools/none-ls.nvim",
-        dependencies = {
-            { "nvim-lua/plenary.nvim" },
-        },
-        event = { "BufReadPre", "BufNewFile" },
-        config = function()
-            -- null-ls setup
-            local null_ls = require("null-ls")
-            local formatting = null_ls.builtins.formatting
-            local diagnostics = null_ls.builtins.diagnostics
-            local code_actions = null_ls.builtins.code_actions
-
-            null_ls.setup({
-                debug = false,
-                sources = {
-                    code_actions.gitsigns,
-                    diagnostics.cppcheck.with({
-                        extra_args = {
-                            "--check-level=exhaustive",
-                            "--inconclusive",
-                            "--suppress=unusedStructMember",
-                            "--suppress=unknownMacro",
-                        },
-                    }),
-                    -- diagnostics.cmake_lint,
-                    diagnostics.hadolint.with({ extra_args = { "--ignore", "DL3008" } }),
-                    formatting.prettier.with({
-                        prefer_local = "node_modules/.bin",
-                        filetypes = {
-                            "json",
-                            "yaml",
-                            "markdown",
-                            "md",
-                            "txt",
-                        },
-                    }),
-                    -- formatting.black.with({ extra_args = { "--fast", "--line-length", "100" } }),
-                    -- Style comes from the project config, else ~/.config/stylua/stylua.toml (stylua package)
-                    formatting.stylua,
-                    -- Style comes from the project config (.cmake-format.yaml), else defaults
-                    formatting.cmake_format,
-                },
-            })
         end,
     },
 }

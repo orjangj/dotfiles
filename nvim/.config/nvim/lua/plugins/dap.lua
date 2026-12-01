@@ -2,7 +2,7 @@ return {
     "mfussenegger/nvim-dap",
     dependencies = {
         { "rcarriga/nvim-dap-ui" },
-        { "nvim-neotest/nvim-nio", version = "*" }, -- nvim-dap-ui dependency
+        "nvim-neotest/nvim-nio", -- nvim-dap-ui dependency
         { "theHamsta/nvim-dap-virtual-text" },
     },
   -- stylua: ignore
@@ -29,6 +29,14 @@ return {
             command = "codelldb",
         }
 
+        -- GDB's built-in DAP mode (GDB 14+, needs Python). Fedora's gdb handles ARM
+        -- targets; ARM_GDB_BIN (50-local.bash) can point at a vendor gdb instead.
+        dap.adapters.gdb = {
+            type = "executable",
+            command = vim.env.ARM_GDB_BIN or "gdb",
+            args = { "--interpreter=dap", "--eval-command", "set print pretty on" },
+        }
+
         dap.configurations.c = {
             {
                 name = "Launch file",
@@ -40,6 +48,20 @@ return {
                 cwd = "${workspaceFolder}",
                 stopOnEntry = false,
                 args = {},
+            },
+            {
+                -- On-target debugging: start the GDB server first
+                -- (openocd: localhost:3333, JLinkGDBServer: localhost:2331)
+                name = "Attach to GDB server (OpenOCD, J-Link)",
+                type = "gdb",
+                request = "attach",
+                program = function()
+                    return vim.fn.input("ELF with symbols: ", vim.fn.getcwd() .. "/", "file")
+                end,
+                target = function()
+                    return vim.fn.input("GDB server: ", "localhost:3333")
+                end,
+                cwd = "${workspaceFolder}",
             },
         }
 

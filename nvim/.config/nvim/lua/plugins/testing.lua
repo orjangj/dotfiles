@@ -4,7 +4,7 @@ return {
         version = "*",
         cmd = "Neotest",
         dependencies = {
-            { "nvim-neotest/nvim-nio", version = "*" },
+            "nvim-neotest/nvim-nio",
             { "nvim-lua/plenary.nvim" },
             { "nvim-treesitter/nvim-treesitter" },
             { "nvim-neotest/neotest-python" },

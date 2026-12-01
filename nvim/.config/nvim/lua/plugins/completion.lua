@@ -1,30 +1,5 @@
 return {
     {
-        "greggh/claude-code.nvim",
-        dependencies = {
-            "nvim-lua/plenary.nvim", -- Required for git operations
-        },
-        config = function()
-            require("claude-code").setup({
-                window = {
-                    position = "vertical",
-                    split_ratio = 0.4,
-                },
-                -- Keymaps
-                keymaps = {
-                    toggle = {
-                        normal = "<C-,>", -- Normal mode keymap for toggling Claude Code, false to disable
-                        terminal = "<C-,>", -- Terminal mode keymap for toggling Claude Code, false to disable
-                        variants = {
-                            continue = "<leader>aa", -- Normal mode keymap for Claude Code with continue flag
-                            verbose = "<leader>av", -- Normal mode keymap for Claude Code with verbose flag
-                        },
-                    },
-                },
-            })
-        end,
-    },
-    {
         "hrsh7th/nvim-cmp",
         event = "InsertEnter",
         dependencies = {

@@ -45,6 +45,7 @@ return {
             vim.api.nvim_buf_set_keymap(0, "t", "<C-l>", [[<C-\><C-n><C-W>l]], settings)
         end
 
-        vim.cmd("autocmd! TermOpen term://* lua set_terminal_keymaps()")
+        -- toggleterm buffers only: other terminals (Claude Code) need <Esc> themselves
+        vim.cmd("autocmd! TermOpen term://*#toggleterm#* lua set_terminal_keymaps()")
     end,
 }

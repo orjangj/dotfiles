@@ -1,11 +1,10 @@
 return {
-    "nvim-telescope/telescope.nvim",
-    version = "*",
+    "nvim-telescope/telescope.nvim", -- rolling: v0.2.2 lacks the vim.F deprecation fix
     dependencies = {
         { "nvim-lua/plenary.nvim" },
         { "nvim-treesitter/nvim-treesitter" },
         -- Extensions
-        { "nvim-telescope/telescope-frecency.nvim", version = "*" },
+        "nvim-telescope/telescope-frecency.nvim",
         { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
         { "nvim-telescope/telescope-project.nvim" },
         { "nvim-telescope/telescope-symbols.nvim" },

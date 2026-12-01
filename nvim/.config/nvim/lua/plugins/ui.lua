@@ -312,8 +312,7 @@ return {
     -- }}}
     -- {{{ Notifications
     {
-        "rcarriga/nvim-notify",
-        version = "*",
+        "rcarriga/nvim-notify", -- rolling: v3.15.0 lacks the nvim 0.11 priority fix
         event = "VimEnter",
         config = function()
             vim.notify = require("notify")
