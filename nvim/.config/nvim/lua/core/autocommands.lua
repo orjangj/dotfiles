@@ -7,35 +7,35 @@ local autocmd = vim.api.nvim_create_autocmd -- Create autocommand
 -- Set indentation to 2 spaces
 augroup("setIndent", { clear = true })
 autocmd("Filetype", {
-  group = "setIndent",
-  pattern = { "xml", "html", "xhtml", "css", "scss", "javascript", "typescript", "yaml", "lua", "cmake", "json" },
-  command = "setlocal shiftwidth=2 tabstop=2",
+    group = "setIndent",
+    pattern = { "xml", "html", "xhtml", "css", "scss", "javascript", "typescript", "yaml", "lua", "cmake", "json" },
+    command = "setlocal shiftwidth=2 tabstop=2",
 })
 
 -- Close some filetypes with <q>.
 augroup("closeWithQ", { clear = true })
 autocmd("FileType", {
-  group = "closeWithQ",
-  pattern = {
-    "PlenaryTestPopup",
-    "checkhealth",
-    "fugitive",
-    "git",
-    "help",
-    "lspinfo",
-    "man",
-    "neotest-output",
-    "neotest-output-panel",
-    "neotest-summary",
-    "notify",
-    "qf",
-    "query",
-    "spectre_panel",
-    "startuptime",
-    "tsplayground",
-  },
-  callback = function(event)
-    vim.bo[event.buf].buflisted = false
-    vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = event.buf, silent = true })
-  end,
+    group = "closeWithQ",
+    pattern = {
+        "PlenaryTestPopup",
+        "checkhealth",
+        "fugitive",
+        "git",
+        "help",
+        "lspinfo",
+        "man",
+        "neotest-output",
+        "neotest-output-panel",
+        "neotest-summary",
+        "notify",
+        "qf",
+        "query",
+        "spectre_panel",
+        "startuptime",
+        "tsplayground",
+    },
+    callback = function(event)
+        vim.bo[event.buf].buflisted = false
+        vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = event.buf, silent = true })
+    end,
 })
