@@ -42,7 +42,7 @@ return {
         dashboard.button("s", "  Search text", ":Telescope live_grep <CR>"),
         dashboard.button("p", "  Find project", ":Telescope project <CR>"),
         dashboard.button("c", "  Configuration", ":cd ~/.config/nvim <CR>:e init.lua <CR>"),
-        dashboard.button("d", "  Dotfiles", ":cd ~/.config <CR>:Telescope find_files <CR>"),
+        dashboard.button("d", "  Dotfiles", ":cd ~/projects/git/dotfiles <CR>:Telescope git_files <CR>"),
         dashboard.button("q", "  Quit Neovim", ":qa<CR>"),
       }
 
