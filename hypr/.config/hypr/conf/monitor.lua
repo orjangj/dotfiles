@@ -1,6 +1,6 @@
 hl.monitor({
     output = "",
-    mode = "highres",
+    mode = "preferred",
     position = "auto",
     scale = 1,
 })
