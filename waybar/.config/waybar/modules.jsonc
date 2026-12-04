@@ -96,11 +96,12 @@
         "format-ethernet": " {ifname}: {ipaddr}/{cidr}",
         "format-linked": " {ifname} (No IP)",
         "format-disconnected": "睊Disconnected",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}",
         "tooltip-format": "{ifname} via {gwaddr}",
         "tooltip-format-wifi": "SSID: {essid}\nIP: {ipaddr}",
         "tooltip-format-ethernet": "{ifname} {ipaddr} ",
-        "tooltip-format-disconnected": "Disconnected"
+        "tooltip-format-disconnected": "Disconnected",
+        // nmtui centers its dialog once; start it after the float rule has resized the window
+        "on-click": "foot --title nmtui -- sh -c 'sleep 0.2; exec nmtui'"
     },
 
     "power-profiles-daemon": {

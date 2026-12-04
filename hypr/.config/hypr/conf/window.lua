@@ -24,6 +24,7 @@ end
 
 float_center("tui-popups", { title = "^(btop|todo)$" }, "monitor_w*0.8 monitor_h*0.8")
 float_center("keybindings", { title = "^keybindings$" }, "monitor_w*0.6 monitor_h*0.7")
+float_center("nmtui", { title = "^nmtui$" }, "monitor_w*0.35 monitor_h*0.45")
 float_center("volume", { title = "^Volume Control$" }, "monitor_w*0.5 monitor_h*0.5")
 -- File dialogs, e.g. Firefox save/upload
 float_center("file-dialog", { title = "^(Save As|Open Files).*$" }, "monitor_w*0.8 monitor_h*0.8")
