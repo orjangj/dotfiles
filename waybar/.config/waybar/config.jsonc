@@ -21,6 +21,7 @@
     "modules-right": [
         "custom/quickemu",
         "group/hardware",
+        "bluetooth",
         "network",
         "pulseaudio",
         "battery"

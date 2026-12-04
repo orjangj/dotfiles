@@ -1,5 +1,16 @@
 local s = require("conf.settings")
 
+local function installed(cmd)
+    for dir in os.getenv("PATH"):gmatch("[^:]+") do
+        local f = io.open(dir .. "/" .. cmd)
+        if f then
+            f:close()
+            return true
+        end
+    end
+    return false
+end
+
 hl.on("hyprland.start", function()
     -- Workaround: Hyprland starts hyprland-session.target itself, but installs it
     -- where systemd never looks, so the copy in ~/.config/systemd/user is started
@@ -14,4 +25,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("hyprctl setcursor Nordzy-cursors 24")
     hl.exec_cmd("hypridle")
+    -- Pairing agent; also saves blueman-manager starting it on each open
+    if installed("blueman-applet") then
+        hl.exec_cmd("blueman-applet")
+    end
 end)
