@@ -11,8 +11,8 @@ venv/
 .vault_pass.txt
 .become_pass.txt
 .env
-.claude/*
-!.claude/settings.json
 *.run
 .envrc
 TODO.md
+
+**/.claude/settings.local.json
