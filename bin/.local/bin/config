@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Manage the dotfiles checkout: link packages, edit files, common git commands.
+
+set -o nounset -o errexit -o pipefail
+
+repo="${DOTFILES_DIR:-$HOME/projects/git/dotfiles}"
+
+usage() {
+    cat <<EOF
+Usage: config <command> [args]
+
+  apply [pkg...]   link packages into \$HOME (default: all)
+  remove <pkg...>  remove a package's links and stage its deletion
+  check            list broken links into the repo and stow conflicts
+  edit [query]     pick tracked files with fzf and open them in \$EDITOR
+
+  status, diff, log, add, commit, push, pull
+                   the git command, run in the repo
+  git <args>       any other git command, run in the repo
+EOF
+}
+
+packages() {
+    find "$repo" -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n' | sort
+}
+
+restow() {
+    local pkgs=("$@")
+    [[ ${#pkgs[@]} -gt 0 ]] || mapfile -t pkgs < <(packages)
+    stow -d "$repo" -t "$HOME" -R "${pkgs[@]}"
+}
+
+check() {
+    local broken
+    broken=$(find "$HOME" "$HOME/.config" "$HOME/.local" -maxdepth 4 -xtype l \
+        -lname "*${repo#"$HOME"/}*" 2>/dev/null | sort -u)
+    if [[ -n $broken ]]; then
+        echo "Broken links into $repo:"
+        echo "  ${broken//$'\n'/$'\n'  }"
+    fi
+    mapfile -t pkgs < <(packages)
+    stow -d "$repo" -t "$HOME" -n -R "${pkgs[@]}" 2>&1 | grep -i -E 'conflict|existing target' || true
+}
+
+remove() {
+    local pkg
+    for pkg in "$@"; do
+        if [[ ! -d $repo/$pkg ]]; then
+            echo "config remove: no package $pkg" >&2
+            exit 1
+        fi
+        # Unlinking first would leave a half-removed package if git rm refuses
+        if [[ -n $(git -C "$repo" status --porcelain -- "$pkg") ]]; then
+            echo "config remove: $pkg has uncommitted changes" >&2
+            exit 1
+        fi
+    done
+    stow -d "$repo" -t "$HOME" -D "$@"
+    git -C "$repo" rm -r -q -- "$@"
+}
+
+case "${1:-}" in
+    apply)
+        shift
+        restow "$@"
+        ;;
+    remove)
+        shift
+        [[ $# -gt 0 ]] || { usage >&2; exit 1; }
+        remove "$@"
+        ;;
+    check)
+        check
+        ;;
+    edit)
+        cd "$repo"
+        # A single match opens without the menu; no match exits quietly
+        mapfile -t files < <(git ls-files | fzf --multi --select-1 --exit-0 \
+            --query "${2:-}" --preview 'bat --color=always --style=plain {}')
+        [[ ${#files[@]} -gt 0 ]] || exit 0
+        exec "${VISUAL:-${EDITOR:-vi}}" "${files[@]}"
+        ;;
+    status | diff | log | add | commit | push | pull)
+        exec git -C "$repo" "$@"
+        ;;
+    git)
+        shift
+        exec git -C "$repo" "$@"
+        ;;
+    "" | -h | --help | help)
+        usage
+        ;;
+    *)
+        echo "config: unknown command $1" >&2
+        usage >&2
+        exit 1
+        ;;
+esac

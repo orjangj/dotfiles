@@ -17,7 +17,6 @@ alias v='nvim'
 alias docs='cd ~/Documents'
 alias dls='cd ~/Downloads'
 alias wallpapers='cd ~/.local/share/backgrounds/wallpapers'
-alias configs='cd ~/.config'
 alias repos='cd ~/projects/git'
 
 # Workarounds for older machines where terminfo or termcap for xterm-kitty or
@@ -105,7 +104,6 @@ alias gstl='git stash list'
 alias gstp='git stash pop'
 alias gsu='git submodule update'
 alias gsuir='git submodule update --init --recursive'
-alias config='git -C ~/projects/git/dotfiles'
 
 # Other
 # -----------------------------------------------------------------------------
