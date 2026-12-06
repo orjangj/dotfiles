@@ -1,10 +1,22 @@
 # vim:ft=bash
 
 # General
-alias ls='ls --color=auto'
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
+
+# Only alias in interactive shells and only if eza exists
+if [[ $- == *i* ]] && command -v eza >/dev/null; then
+  alias ls='eza --group-directories-first --icons=auto'
+  alias ll='eza -l -h --git --group-directories-first --icons=auto --time-style=long-iso'
+  alias la='ll -a'
+  alias lt='eza -T -L 2 --git-ignore --icons=auto'    # tree, 2 levels, skips gitignored files
+  alias lm='ll -s modified -r'                        # newest first
+else
+  alias ls='ls --color=auto --group-directories-first'
+  alias ll='ls -lh'
+  alias la='ll -A'
+  alias lm='ll -t'
+  alias l='ls -CF'
+fi
+
 alias grep='grep --color=auto'
 alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
