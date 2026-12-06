@@ -39,7 +39,7 @@ case "$1" in
             menu_str+="$item\n"
         done
 
-        choice=$(printf "%b" "$menu_str" | wofi --dmenu --prompt "QuickEmu" --insensitive)
+        choice=$(printf "%b" "$menu_str" | rofi -dmenu -i -p "QuickEmu")
         [[ -z "$choice" ]] && exit
 
         for i in "${!items[@]}"; do

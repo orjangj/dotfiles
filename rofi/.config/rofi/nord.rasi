@@ -1,0 +1,69 @@
+/* Same look as the former wofi style: rounded Nord box, striped rows */
+* {
+    nord0: #2e3440;
+    nord1: #3b4252;
+    nord3: #4c566a;
+    nord6: #eceff4;
+    nord8: #88c0d0;
+
+    background-color: transparent;
+    text-color: @nord6;
+}
+
+window {
+    width: 40%;
+    padding: 32px;
+    border: 2px;
+    border-color: @nord3;
+    border-radius: 16px;
+    background-color: @nord0;
+}
+
+mainbox {
+    spacing: 8px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 8px;
+    spacing: 8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @nord8;
+}
+
+entry {
+    placeholder: "";
+    cursor: text;
+}
+
+listview {
+    lines: 8;
+    spacing: 0;
+    fixed-height: true;
+    scrollbar: false;
+}
+
+element {
+    padding: 12px;
+    border-radius: 16px;
+}
+
+element normal.normal {
+    background-color: transparent;
+}
+
+element alternate.normal {
+    background-color: @nord1;
+}
+
+element selected.normal {
+    background-color: @nord3;
+}
+
+element-text {
+    background-color: inherit;
+    text-color: inherit;
+}

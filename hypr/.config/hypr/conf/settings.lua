@@ -7,7 +7,7 @@ s.shell = "bash"
 s.terminal = "foot"
 s.browser = "xdg-open https://"
 s.statusbar = "waybar"
-s.menu = "wofi --show drun"
+s.menu = "rofi -show drun"
 s.screenshot = [[grim -g "$(slurp)" - | swappy -f -]]
 s.screenlock = "hyprlock"
 
