@@ -13,16 +13,12 @@
     ],
     "modules-center": [
         "clock",
-        "idle_inhibitor",
-        "power-profiles-daemon",
         "custom/updates",
         "custom/firmware"
     ],
     "modules-right": [
-        "custom/quickemu",
-        "group/hardware",
-        "bluetooth",
         "network",
+        "bluetooth",
         "pulseaudio",
         "battery",
         "custom/notification"

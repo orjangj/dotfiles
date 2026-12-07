@@ -64,7 +64,7 @@ list_updates() {
     esac
 }
 
-printf '{"text": " ...", "tooltip": "Checking for updates", "class": "checking"}\n'
+printf '{"text": "", "class": "checking"}\n'
 
 count=$(check_updates)
 
@@ -75,7 +75,7 @@ if [[ "$count" == "unsupported" ]]; then
 fi
 
 if [[ "$count" -eq 0 ]]; then
-    printf '{"text": " ✓", "tooltip": "System is up to date", "class": "up-to-date", "alt": "up-to-date"}\n'
+    printf '{"text": "", "class": "up-to-date", "alt": "up-to-date"}\n'
     exit
 fi
 

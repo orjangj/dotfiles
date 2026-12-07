@@ -37,3 +37,28 @@
   border: var(--border);
   border-radius: var(--border-radius);
 }
+
+.widget-buttons-grid flowboxchild > button {
+  background-color: var(--noti-bg-darker);
+  font-size: 18px;
+  padding: 6px 0;
+}
+
+/* Profile buttons carry text, not just an icon */
+.widget-buttons-grid.profiles flowboxchild > button {
+  font-size: 15px;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+  background-color: var(--noti-bg-hover);
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background-color: #5e81ac;
+  color: #eceff4;
+}
+
+.widget-volume label,
+.widget-backlight label {
+  font-size: 18px;
+}

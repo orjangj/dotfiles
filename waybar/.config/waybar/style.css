@@ -67,59 +67,31 @@ tooltip label {
 #custom-updates,
 #custom-firmware,
 #custom-notification,
-#custom-hardware-icon,
-#custom-quickemu,
-#idle_inhibitor,
 #bluetooth,
 #network,
-#cpu,
-#memory,
-#disk,
-#temperature,
 #pulseaudio,
-#power-profiles-daemon,
-#backlight,
 #battery {
   color: @cyan;
   padding: 0 8px;
 }
 
-#custom-updates.updates-available {
-  color: @orange;
-}
-
-#custom-updates.unsupported {
-  color: @red;
-}
-
-#custom-updates.checking {
-  color: @bg3;
-}
-
+#custom-updates.updates-available,
 #custom-firmware.updates-available {
   color: @orange;
 }
 
+#custom-updates.unsupported,
 #custom-firmware.unsupported {
   color: @red;
-}
-
-#custom-firmware.checking {
-  color: @bg3;
 }
 
 #custom-notification.dnd-none,
 #custom-notification.dnd-notification,
 #custom-notification.dnd-inhibited-none,
 #custom-notification.dnd-inhibited-notification,
-#idle_inhibitor.deactivated,
 #bluetooth.off,
 #bluetooth.disabled {
   color: @bg3;
-}
-
-#idle_inhibitor.activated {
-  color: @orange;
 }
 
 #pulseaudio.muted {

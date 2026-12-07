@@ -1,6 +1,6 @@
 #!/bin/bash
 
-printf '{"text": "󰘚 ...", "tooltip": "Checking firmware updates", "class": "checking"}\n'
+printf '{"text": "", "class": "checking"}\n'
 
 fwupdmgr refresh --force &>/dev/null
 
@@ -8,7 +8,7 @@ updates=$(fwupdmgr get-updates 2>/dev/null)
 exit_code=$?
 
 if [[ $exit_code -eq 2 ]]; then
-    printf '{"text": "󰘚 ✓", "tooltip": "Firmware is up to date", "class": "up-to-date"}\n'
+    printf '{"text": "", "class": "up-to-date"}\n'
     exit
 fi
 

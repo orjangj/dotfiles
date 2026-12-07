@@ -47,7 +47,8 @@ Scripts in `scripts/` are plain shell scripts with no dependencies to install.
 
 ### Scripts
 
-- `scripts/power_menu.sh` — `wofi` menu for lock/logout/suspend/reboot/shutdown
+- `scripts/power_menu.sh` — `rofi` menu for lock/logout/suspend/reboot/shutdown
+- `scripts/vm_menu.sh` — `rofi` menu to start/stop quickemu VMs (swaync panel VM button)
 - `scripts/keybindings.sh` — fzf list of binds from `hyprctl binds -j` (binding + description)
 - `scripts/hyprlock_battery_status.sh` — outputs battery string for `hyprlock` display (returns empty on desktop)
 

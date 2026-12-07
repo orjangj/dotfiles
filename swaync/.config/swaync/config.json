@@ -30,26 +30,116 @@
   "hide-on-action": true,
   "text-empty": "No notifications",
   "widgets": [
-    "title",
-    "dnd",
+    "buttons-grid#toggles",
+    "buttons-grid#profiles",
+    "volume",
+    "backlight",
     "mpris",
-    "notifications"
+    "title",
+    "notifications",
+    "buttons-grid#power"
   ],
   "widget-config": {
-    "title": {
-      "text": "Notifications",
-      "clear-all-button": true,
-      "button-text": "Clear all"
+    "buttons-grid#toggles": {
+      "buttons-per-row": 5,
+      "actions": [
+        {
+          "label": "󰖩",
+          "type": "toggle",
+          "command": "~/.config/swaync/scripts/toggle.sh wifi",
+          "update-command": "~/.config/swaync/scripts/toggle.sh wifi get"
+        },
+        {
+          "label": "󰂯",
+          "type": "toggle",
+          "command": "~/.config/swaync/scripts/toggle.sh bluetooth",
+          "update-command": "~/.config/swaync/scripts/toggle.sh bluetooth get"
+        },
+        {
+          "label": "󰂛",
+          "type": "toggle",
+          "command": "~/.config/swaync/scripts/toggle.sh dnd",
+          "update-command": "~/.config/swaync/scripts/toggle.sh dnd get"
+        },
+        {
+          "label": "󰅶",
+          "type": "toggle",
+          "command": "~/.config/swaync/scripts/toggle.sh idle",
+          "update-command": "~/.config/swaync/scripts/toggle.sh idle get"
+        },
+        {
+          "label": "󰍹",
+          "command": "swaync-client --close-panel; ~/.config/hypr/scripts/vm_menu.sh"
+        }
+      ]
     },
-    "dnd": {
-      "text": "Do not disturb"
+    "buttons-grid#profiles": {
+      "buttons-per-row": 3,
+      "actions": [
+        {
+          "label": "󰾆 Saver",
+          "type": "toggle",
+          "command": "~/.config/swaync/scripts/toggle.sh power-saver",
+          "update-command": "~/.config/swaync/scripts/toggle.sh power-saver get"
+        },
+        {
+          "label": "󰾅 Balanced",
+          "type": "toggle",
+          "command": "~/.config/swaync/scripts/toggle.sh balanced",
+          "update-command": "~/.config/swaync/scripts/toggle.sh balanced get"
+        },
+        {
+          "label": "󰓅 Performance",
+          "type": "toggle",
+          "command": "~/.config/swaync/scripts/toggle.sh performance",
+          "update-command": "~/.config/swaync/scripts/toggle.sh performance get"
+        }
+      ]
+    },
+    "volume": {
+      "label": "󰕾",
+      "show-per-app": true
+    },
+    "backlight": {
+      "label": "󰃟",
+      "device": "intel_backlight"
     },
     "mpris": {
       "autohide": true,
       "show-album-art": "always"
     },
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear all"
+    },
     "notifications": {
       "vexpand": true
+    },
+    "buttons-grid#power": {
+      "buttons-per-row": 5,
+      "actions": [
+        {
+          "label": "󰌾",
+          "command": "swaync-client --close-panel; loginctl lock-session"
+        },
+        {
+          "label": "󰍃",
+          "command": "systemctl --user stop hyprland-session.target; hyprctl dispatch 'hl.dsp.exit()'"
+        },
+        {
+          "label": "󰤄",
+          "command": "swaync-client --close-panel; systemctl suspend"
+        },
+        {
+          "label": "󰜉",
+          "command": "systemctl reboot"
+        },
+        {
+          "label": "󰐥",
+          "command": "systemctl poweroff"
+        }
+      ]
     }
   }
 }
