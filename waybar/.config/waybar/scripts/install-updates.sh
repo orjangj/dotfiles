@@ -1,43 +1,6 @@
 #!/bin/bash
 
-get_distro() {
-    if [[ -f /etc/os-release ]]; then
-        . /etc/os-release
-        echo "$ID"
-    else
-        echo "unknown"
-    fi
-}
-
-get_distro_name() {
-    if [[ -f /etc/os-release ]]; then
-        . /etc/os-release
-        echo "${PRETTY_NAME:-$ID}"
-    else
-        echo "unknown"
-    fi
-}
-
-distro=$(get_distro)
-
-case "$distro" in
-    fedora)
-        cmd="sudo dnf upgrade"
-        ;;
-    arch|endeavouros|manjaro)
-        cmd="sudo pacman -Syu"
-        ;;
-    ubuntu|debian|pop|linuxmint)
-        cmd="sudo apt update && sudo apt upgrade"
-        ;;
-    opensuse*|sles)
-        cmd="sudo zypper update"
-        ;;
-    *)
-        notify-send -u critical "Updates" "Unsupported distro ($(get_distro_name))"
-        exit 1
-        ;;
-esac
+cmd="sudo dnf upgrade"
 
 run_in_terminal() {
     if command -v foot &>/dev/null; then

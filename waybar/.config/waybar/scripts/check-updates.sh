@@ -1,76 +1,16 @@
 #!/bin/bash
-
-get_distro() {
-    if [[ -f /etc/os-release ]]; then
-        . /etc/os-release
-        echo "$ID"
-    else
-        echo "unknown"
-    fi
-}
-
-get_distro_name() {
-    if [[ -f /etc/os-release ]]; then
-        . /etc/os-release
-        echo "${PRETTY_NAME:-$ID}"
-    else
-        echo "unknown"
-    fi
-}
-
-check_updates() {
-    local distro
-    distro=$(get_distro)
-
-    case "$distro" in
-        fedora)
-            dnf check-upgrade --quiet 2>/dev/null | grep -cE '^[a-zA-Z0-9]'
-            ;;
-        arch|endeavouros|manjaro)
-            checkupdates 2>/dev/null | wc -l
-            ;;
-        ubuntu|debian|pop|linuxmint)
-            apt list --upgradable 2>/dev/null | grep -c upgradable
-            ;;
-        opensuse*|sles)
-            zypper list-updates 2>/dev/null | grep -c '^v '
-            ;;
-        *)
-            echo "unsupported"
-            ;;
-    esac
-}
-
-list_updates() {
-    local distro
-    distro=$(get_distro)
-
-    case "$distro" in
-        fedora)
-            dnf check-upgrade --quiet 2>/dev/null | grep -E '^[a-zA-Z0-9]' | awk '{print $1}'
-            ;;
-        arch|endeavouros|manjaro)
-            checkupdates 2>/dev/null
-            ;;
-        ubuntu|debian|pop|linuxmint)
-            apt list --upgradable 2>/dev/null | grep upgradable | cut -d/ -f1
-            ;;
-        opensuse*|sles)
-            zypper list-updates 2>/dev/null | grep '^v ' | awk -F'|' '{print $3}' | xargs
-            ;;
-        *)
-            echo "Unsupported distro ($(get_distro_name))"
-            ;;
-    esac
-}
+# Waybar module: number of pending dnf upgrades, package names in the tooltip
 
 printf '{"text": "", "class": "checking"}\n'
 
-count=$(check_updates)
+# dnf check-upgrade exits 100 when upgrades are pending, 0 when none, 1 on error
+output=$(dnf check-upgrade --quiet 2>/dev/null)
+status=$?
+packages=$(grep -E '^[a-zA-Z0-9]' <<< "$output" | awk '{print $1}')
+count=$(grep -c . <<< "$packages")
 
-if [[ "$count" == "unsupported" ]]; then
-    printf '{"text": " ?", "tooltip": "Unsupported distro (%s)", "class": "unsupported"}\n' \
-        "$(get_distro_name)"
+if [[ "$status" -eq 1 ]]; then
+    printf '{"text": " ?", "tooltip": "dnf check-upgrade failed", "class": "unsupported"}\n'
     exit
 fi
 
@@ -79,7 +19,7 @@ if [[ "$count" -eq 0 ]]; then
     exit
 fi
 
-tooltip=$(list_updates | head -25)
+tooltip=$(head -25 <<< "$packages")
 if [[ "$count" -gt 25 ]]; then
     tooltip+="\\n... and $((count - 25)) more"
 fi
@@ -87,4 +27,3 @@ tooltip="${tooltip//$'\n'/\\n}"
 
 printf '{"text": " %d", "tooltip": "%s", "class": "updates-available", "alt": "updates-available"}\n' \
     "$count" "$tooltip"
-
