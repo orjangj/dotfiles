@@ -16,7 +16,7 @@
   --bg-selected: #88c0d0;
   --notification-icon-size: 32px;
   --border: 2px solid var(--noti-border-color);
-  --border-radius: 10px;
+  --border-radius: 5px;
   --font-size-body: 13px;
   --font-size-summary: 14px;
 }
@@ -61,4 +61,9 @@
 .widget-volume label,
 .widget-backlight label {
   font-size: 18px;
+}
+
+/* Match Hyprland gaps_out (5px) to screen edge and waybar */
+.floating-notifications .notification-row .notification-background {
+  padding: 5px 5px 0 5px;
 }
