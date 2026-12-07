@@ -21,6 +21,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("hyprctl setcursor Nordzy-cursors 24")
     hl.exec_cmd("hypridle")
+    -- Clipboard history: store each new selection (text and images)
+    hl.exec_cmd("wl-paste --watch cliphist store")
     -- Pairing agent; also saves blueman-manager starting it on each open
     if installed("blueman-applet") then
         hl.exec_cmd("blueman-applet")

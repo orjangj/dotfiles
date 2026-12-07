@@ -18,6 +18,7 @@ bind(mod .. " + H", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), "
 bind(mod .. " + J", hl.dsp.window.cycle_next({ next = false }), "Focus previous window")
 bind(mod .. " + K", hl.dsp.window.cycle_next(), "Focus next window")
 bind(mod .. " + L", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), "Grow window")
+bind(mod .. " + M", exec(s.calculator), "Calculator")
 bind(mod .. " + N", exec(s.notifications), "Notification panel")
 bind(mod .. " + Q", exec(s.screenlock), "Lock screen")
 bind(mod .. " + S", exec(s.keybindings), "Show keybindings")
@@ -28,8 +29,14 @@ bind(mod .. " + TAB", exec(s.statusbar_toggle), "Toggle status bar")
 
 bind(mod .. " + SHIFT + C", hl.dsp.window.close(), "Close window")
 bind(mod .. " + SHIFT + E", exec(s.filemngr), "File manager")
-bind(mod .. " + SHIFT + F", exec(s.screenshot), "Screenshot (region)")
+bind(mod .. " + SHIFT + F", exec(s.screenshot .. " region"), "Screenshot (region)")
 bind(mod .. " + SHIFT + T", exec(s.btop), "btop")
+bind(mod .. " + SHIFT + V", exec(s.clipboard), "Clipboard history")
+
+bind("Print", exec(s.screenshot .. " output"), "Screenshot (monitor)")
+bind("SHIFT + Print", exec(s.screenshot .. " region"), "Screenshot (region)")
+bind("CTRL + Print", exec(s.screenshot .. " window"), "Screenshot (window)")
+bind("XF86Calculator", exec(s.calculator), "Calculator")
 bind(mod .. " + SHIFT + Q", exec(s.power_menu), "Power menu")
 bind(mod .. " + SHIFT + RETURN", hl.dsp.layout("swapwithmaster"), "Swap with master")
 
