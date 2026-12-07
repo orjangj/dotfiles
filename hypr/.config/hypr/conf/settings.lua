@@ -10,6 +10,7 @@ s.statusbar = "waybar"
 s.menu = "rofi -show drun"
 s.screenshot = [[grim -g "$(slurp)" - | swappy -f -]]
 s.screenlock = "hyprlock"
+s.notifications = "swaync-client --toggle-panel --skip-wait"
 
 s.editor = s.terminal
     .. [[ --title nvim -- ]]

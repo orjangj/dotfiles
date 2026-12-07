@@ -1,0 +1,39 @@
+/* Nord colours on top of swaync's default layout */
+@import url("file:///etc/xdg/swaync/style.css");
+
+:root {
+  --cc-bg: rgba(46, 52, 64, 0.95);
+  --noti-border-color: #5e81ac;
+  --noti-bg: 46, 52, 64;
+  --noti-bg-alpha: 0.95;
+  --noti-bg-darker: #3b4252;
+  --noti-bg-hover: #434c5e;
+  --noti-bg-focus: #4c566a;
+  --noti-close-bg: #434c5e;
+  --noti-close-bg-hover: #4c566a;
+  --text-color: #d8dee9;
+  --text-color-disabled: #7b88a1;
+  --bg-selected: #88c0d0;
+  --notification-icon-size: 32px;
+  --border: 2px solid var(--noti-border-color);
+  --border-radius: 10px;
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+}
+
+* {
+  font-family: "Ubuntu Nerd Font", "Hack Nerd Font", sans-serif;
+}
+
+.notification-row .notification-background .notification.low {
+  border-color: #3b4252;
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: #bf616a;
+}
+
+.control-center {
+  border: var(--border);
+  border-radius: var(--border-radius);
+}

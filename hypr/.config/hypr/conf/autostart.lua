@@ -20,7 +20,6 @@ hl.on("hyprland.start", function()
     -- still active.
     hl.exec_cmd("systemctl --user restart hyprland-session.target")
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
-    hl.exec_cmd("dunst")
     hl.exec_cmd(s.statusbar)
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("hyprctl setcursor Nordzy-cursors 24")

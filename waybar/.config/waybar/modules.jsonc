@@ -180,5 +180,24 @@
         "signal": 9,
         "on-click": "~/.config/waybar/scripts/install-firmware.sh",
         "tooltip": true
+    },
+
+    "custom/notification": {
+        "exec": "swaync-client --subscribe-waybar",
+        "return-type": "json",
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂜",
+            "inhibited-notification": "󱅫",
+            "inhibited-none": "󰂜",
+            "dnd-notification": "󰂛",
+            "dnd-none": "󰂛",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰂛"
+        },
+        "on-click": "swaync-client --toggle-panel --skip-wait",
+        "on-click-right": "swaync-client --toggle-dnd --skip-wait",
+        "tooltip": false
     }
 }

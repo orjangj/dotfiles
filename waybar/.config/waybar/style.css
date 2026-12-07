@@ -66,6 +66,7 @@ tooltip label {
 #clock,
 #custom-updates,
 #custom-firmware,
+#custom-notification,
 #custom-hardware-icon,
 #custom-quickemu,
 #idle_inhibitor,
@@ -107,6 +108,10 @@ tooltip label {
   color: @bg3;
 }
 
+#custom-notification.dnd-none,
+#custom-notification.dnd-notification,
+#custom-notification.dnd-inhibited-none,
+#custom-notification.dnd-inhibited-notification,
 #idle_inhibitor.deactivated,
 #bluetooth.off,
 #bluetooth.disabled {
