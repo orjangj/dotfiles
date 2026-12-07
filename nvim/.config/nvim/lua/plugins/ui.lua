@@ -36,13 +36,13 @@ return {
             }
             dashboard.section.buttons.val = {
                 dashboard.button("e", "  Explorer", ":Oil --float<cr>"),
-                dashboard.button("f", "  Find file", ":Telescope find_files<CR>"),
-                dashboard.button("r", "  Recently used files", ":Telescope frecency workspace=CWD<CR>"),
-                dashboard.button("s", "  Search text", ":Telescope live_grep <CR>"),
+                dashboard.button("f", "󰈞  Find file", ":Telescope find_files<CR>"),
+                dashboard.button("r", "󰈞  Recently used files", ":Telescope frecency workspace=CWD<CR>"),
+                dashboard.button("s", "󰊄  Search text", ":Telescope live_grep <CR>"),
                 dashboard.button("p", "  Find project", ":Telescope project <CR>"),
                 dashboard.button("c", "  Configuration", ":cd ~/.config/nvim <CR>:e init.lua <CR>"),
                 dashboard.button("d", "  Dotfiles", ":cd ~/projects/git/dotfiles <CR>:Telescope git_files <CR>"),
-                dashboard.button("q", "  Quit Neovim", ":qa<CR>"),
+                dashboard.button("q", "󰅚  Quit Neovim", ":qa<CR>"),
             }
 
             dashboard.section.footer.val = "Slow is Smooth, Smooth is Fast"
@@ -70,7 +70,7 @@ return {
                 left_mouse_command = "buffer %d",
                 middle_mouse_command = nil,
                 indicator = { icon = "▎", style = "icon" },
-                buffer_close_icon = "",
+                buffer_close_icon = "󰅖",
                 modified_icon = "●",
                 close_icon = "",
                 left_trunc_marker = "",

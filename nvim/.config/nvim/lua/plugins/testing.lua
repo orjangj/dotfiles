@@ -67,9 +67,9 @@ return {
                 },
                 icons = {
                     failed = " ",
-                    passed = " ",
+                    passed = "󰄳 ",
                     running = " ",
-                    skipped = " ",
+                    skipped = "󰀨 ",
                     unknown = " ",
                 },
             }
