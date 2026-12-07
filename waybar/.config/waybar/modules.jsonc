@@ -14,14 +14,6 @@
             "4": "",
             "5": "",
             "6": ""
-        },
-        "persistent_workspaces": {
-            "1": [],
-            "2": [],
-            "3": [],
-            "4": [],
-            "5": [],
-            "6": []
         }
     },
 
@@ -29,9 +21,17 @@
     // Built-in modules
     // ----------------
 
+    "hyprland/language": {
+        "format": "󰌌 {short}"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    },
+
     "battery": {
         "states": {
-            "good": 95,
             "warning": 32,
             "critical": 15
         },
@@ -40,10 +40,10 @@
             "on-discharging-critical": "notify-send -u critical 'Very Low Battery'"
         },
         "format": "{icon} {capacity}%",
-        "format-charging": " {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
         "format-plugged": " {capacity}%",
         "format-alt": "{icon} {time}",
-        "format-icons": ["", "", "", "", "", "", "", "", "", "", ""]
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
     },
 
     "clock": {
@@ -83,22 +83,22 @@
 
     "network": {
         "format-wifi": " {signalStrength}%",
-        "format-ethernet": " {ifname}: {ipaddr}/{cidr}",
-        "format-linked": " {ifname} (No IP)",
-        "format-disconnected": "睊Disconnected",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀 No IP",
+        "format-disconnected": "󰖪",
         "tooltip-format": "{ifname} via {gwaddr}",
         "tooltip-format-wifi": "SSID: {essid}\nIP: {ipaddr}",
-        "tooltip-format-ethernet": "{ifname} {ipaddr} ",
+        "tooltip-format-ethernet": "{ifname}\nIP: {ipaddr}/{cidr}",
         "tooltip-format-disconnected": "Disconnected",
         // nmtui centers its dialog once; start it after the float rule has resized the window
         "on-click": "foot --title nmtui -- sh -c 'sleep 0.2; exec nmtui'"
     },
 
     "pulseaudio": {
-        "format": "{icon} {volume}% {format_source}",
-        "format-bluetooth": "{icon} {volume}% {format_source}",
-        "format-bluetooth-muted": "{icon} {format_source}",
-        "format-muted": " {format_source}",
+        "format": "{icon} {volume}%  {format_source}",
+        "format-bluetooth": "{icon} {volume}%  {format_source}",
+        "format-bluetooth-muted": "{icon} 󰝟  {format_source}",
+        "format-muted": "󰝟  {format_source}",
         "format-source": " {volume}%",
         "format-source-muted": "",
         "format-icons": {
@@ -140,14 +140,14 @@
         "return-type": "json",
         "format": "{icon}",
         "format-icons": {
-            "notification": "󱅫",
-            "none": "󰂜",
-            "inhibited-notification": "󱅫",
-            "inhibited-none": "󰂜",
-            "dnd-notification": "󰂛",
-            "dnd-none": "󰂛",
-            "dnd-inhibited-notification": "󰂛",
-            "dnd-inhibited-none": "󰂛"
+            "notification": "󰼩",
+            "none": "󰜗",
+            "inhibited-notification": "󰼩",
+            "inhibited-none": "󰜗",
+            "dnd-notification": "󱓣",
+            "dnd-none": "󱓣",
+            "dnd-inhibited-notification": "󱓣",
+            "dnd-inhibited-none": "󱓣"
         },
         "on-click": "swaync-client --toggle-panel --skip-wait",
         "on-click-right": "swaync-client --toggle-dnd --skip-wait",

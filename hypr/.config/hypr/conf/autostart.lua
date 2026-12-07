@@ -1,5 +1,3 @@
-local s = require("conf.settings")
-
 local function installed(cmd)
     for dir in os.getenv("PATH"):gmatch("[^:]+") do
         local f = io.open(dir .. "/" .. cmd)
@@ -20,12 +18,15 @@ hl.on("hyprland.start", function()
     -- still active.
     hl.exec_cmd("systemctl --user restart hyprland-session.target")
     hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
-    hl.exec_cmd(s.statusbar)
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("hyprctl setcursor Nordzy-cursors 24")
     hl.exec_cmd("hypridle")
     -- Pairing agent; also saves blueman-manager starting it on each open
     if installed("blueman-applet") then
         hl.exec_cmd("blueman-applet")
+    end
+    -- Wi-Fi/VPN password agent; --indicator for the SNI tray, XEmbed does not work on Wayland
+    if installed("nm-applet") then
+        hl.exec_cmd("nm-applet --indicator")
     end
 end)

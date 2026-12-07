@@ -13,14 +13,22 @@
     ],
     "modules-center": [
         "clock",
+        "hyprland/language",
         "custom/updates",
         "custom/firmware"
     ],
     "modules-right": [
-        "network",
-        "bluetooth",
-        "pulseaudio",
-        "battery",
+        "tray",
+        "group/status",
         "custom/notification"
-    ]
+    ],
+    "group/status": {
+        "orientation": "horizontal",
+        "modules": [
+            "network",
+            "bluetooth",
+            "pulseaudio",
+            "battery"
+        ]
+    }
 }

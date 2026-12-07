@@ -11,9 +11,12 @@ window#waybar {
   background: transparent;
 }
 
+/* The right side is three pills: tray, status modules, control center */
 .modules-left,
 .modules-center,
-.modules-right {
+#tray,
+#status,
+#custom-notification {
   border: 2px solid transparent;
   border-radius: 10px;
   padding: 1px 5px;
@@ -24,8 +27,10 @@ window#waybar {
     inset 1px 2px 2px rgba(255, 255, 255, 0.2);
 }
 
+/* Colour roles: @text for content, @cyan for focus and accents, @grey for
+ * empty or off, aurora colours for state */
 #workspaces button {
-  color: @bg3;
+  color: @text;
   border: 2px solid transparent;
   border-radius: 1rem;
   box-shadow: inset 0 -3px transparent;
@@ -33,24 +38,33 @@ window#waybar {
   padding: 1px 6px;
 }
 
-/* sway + wlr */
-#workspaces button.focused,
-#workspaces button.active {
-  color: @cyan;
-  border-radius: 1rem;
+#workspaces button.empty {
+  color: @grey;
 }
 
-/* Note: This will emulate the behavior of occupied + unfocused workspace,
- * which waybar doesn't seem to have yet.*/
-#workspaces button.persistent {
-  color: @bg3;
-  border-radius: 1rem;
+#workspaces button.active {
+  color: @cyan;
 }
 
 #workspaces button:hover {
   color: @text;
   border-radius: 1rem;
   border: 2px solid @cyan;
+}
+
+#status,
+#custom-notification {
+  margin-left: 5px;
+}
+
+#tray {
+  padding: 1px 8px;
+}
+
+#tray menu {
+  background: @bg0;
+  border: 2px solid @cyan;
+  color: @text;
 }
 
 tooltip {
@@ -64,6 +78,7 @@ tooltip label {
 
 /* Default color and spacing for all modules */
 #clock,
+#language,
 #custom-updates,
 #custom-firmware,
 #custom-notification,
@@ -71,7 +86,7 @@ tooltip label {
 #network,
 #pulseaudio,
 #battery {
-  color: @cyan;
+  color: @text;
   padding: 0 8px;
 }
 
@@ -85,34 +100,39 @@ tooltip label {
   color: @red;
 }
 
+/* Control center entry point: accent colour and a larger glyph */
+#custom-notification {
+  color: @cyan;
+  font-size: 17px;
+  padding: 0 12px;
+}
+
+#custom-notification.notification,
+#custom-notification.inhibited-notification {
+  color: @yellow;
+}
+
 #custom-notification.dnd-none,
 #custom-notification.dnd-notification,
 #custom-notification.dnd-inhibited-none,
 #custom-notification.dnd-inhibited-notification,
 #bluetooth.off,
 #bluetooth.disabled {
-  color: @bg3;
+  color: @grey;
 }
 
 #pulseaudio.muted {
   color: @red;
 }
 
-#battery {
-  border-radius: 7px;
-}
-
 #battery.charging {
   color: @green;
-  background: transparent;
 }
 
 #battery.warning:not(.charging) {
   color: @orange;
-  background: transparent;
 }
 
 #battery.critical:not(.charging) {
   color: @red;
-  background: transparent;
 }
