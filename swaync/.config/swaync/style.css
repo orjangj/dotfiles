@@ -3,7 +3,7 @@
 
 :root {
   --cc-bg: rgba(46, 52, 64, 0.95);
-  --noti-border-color: #5e81ac;
+  --noti-border-color: #88c0d0;
   --noti-bg: 46, 52, 64;
   --noti-bg-alpha: 0.95;
   --noti-bg-darker: #3b4252;
@@ -25,17 +25,36 @@
   font-family: "Ubuntu Nerd Font", "Hack Nerd Font", sans-serif;
 }
 
+/* Gradient border as on Hyprland windows and waybar: a transparent border over
+ * two backgrounds, the fill clipped to the padding box and the gradient to the
+ * border box. The fill is opaque so the gradient does not show through it */
+.notification-row .notification-background .notification,
+.control-center {
+  border: 2px solid transparent;
+  border-radius: var(--border-radius);
+  background:
+    linear-gradient(#2e3440, #2e3440) padding-box,
+    linear-gradient(180deg, #88c0d0, #4c566a) border-box;
+}
+
+/* Notifications stay bright: each border shades into a neighbouring accent
+ * instead of into the background (frost cyan to blue, aurora red to orange) */
+.notification-row .notification-background .notification {
+  background:
+    linear-gradient(#2e3440, #2e3440) padding-box,
+    linear-gradient(180deg, #88c0d0, #5e81ac) border-box;
+}
+
 .notification-row .notification-background .notification.low {
-  border-color: #3b4252;
+  background:
+    linear-gradient(#2e3440, #2e3440) padding-box,
+    linear-gradient(180deg, #4c566a, #3b4252) border-box;
 }
 
 .notification-row .notification-background .notification.critical {
-  border-color: #bf616a;
-}
-
-.control-center {
-  border: var(--border);
-  border-radius: var(--border-radius);
+  background:
+    linear-gradient(#2e3440, #2e3440) padding-box,
+    linear-gradient(180deg, #bf616a, #d08770) border-box;
 }
 
 .widget-buttons-grid flowboxchild > button {
@@ -54,8 +73,8 @@
 }
 
 .widget-buttons-grid flowboxchild > button.toggle:checked {
-  background-color: #5e81ac;
-  color: #eceff4;
+  background-color: #88c0d0;
+  color: #2e3440;
 }
 
 .widget-volume label,
