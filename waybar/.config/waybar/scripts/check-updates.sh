@@ -6,7 +6,9 @@ printf '{"text": "", "class": "checking"}\n'
 # dnf check-upgrade exits 100 when upgrades are pending, 0 when none, 1 on error
 output=$(dnf check-upgrade --quiet 2>/dev/null)
 status=$?
-packages=$(grep -E '^[a-zA-Z0-9]' <<< "$output" | awk '{print $1}')
+# Package lines have three fields (name.arch, version, repo); this skips the
+# "Upgrades" heading dnf5 prints above them
+packages=$(awk 'NF == 3 {print $1}' <<< "$output")
 count=$(grep -c . <<< "$packages")
 
 if [[ "$status" -eq 1 ]]; then

@@ -1,6 +1,8 @@
 #!/bin/bash
 
-cmd="sudo dnf upgrade"
+# --refresh: the bar's check runs as the user, with its own dnf cache. Root's
+# cache can be older and miss the upgrades the bar counted
+cmd="sudo dnf upgrade --refresh"
 
 run_in_terminal() {
     if command -v foot &>/dev/null; then
