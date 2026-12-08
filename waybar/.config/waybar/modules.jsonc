@@ -69,10 +69,11 @@
     },
 
     "bluetooth": {
-        "format": " 0",
+        // Hidden unless a device is connected; the control center toggles the radio
+        "format": "",
         "format-connected": " {num_connections}",
-        "format-off": " off",
-        "format-disabled": " off",
+        "format-off": "",
+        "format-disabled": "",
         "format-no-controller": "",
         "tooltip-format": "{controller_alias}: {status}",
         "tooltip-format-connected": "{device_enumerate}",
@@ -81,11 +82,18 @@
         "on-click": "blueman-manager"
     },
 
+    // Hidden on ethernet and on wifi at 30% signal (about -69 dBm) or better;
+    // shown when the signal is weak, the link has no IP, or it is down
+    // format-wifi-good needs waybar 0.16 (Fedora 45); 0.15 only sets the .good class
     "network": {
+        "states": {
+            "good": 30
+        },
         // md-wifi_strength_* glyphs: fa-wifi overflows its advance and covers the space
         "format-wifi": "{icon} {signalStrength}%",
+        "format-wifi-good": "",
         "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
-        "format-ethernet": "󰈀",
+        "format-ethernet": "",
         "format-linked": "󰈀 No IP",
         "format-disconnected": "󰖪",
         "tooltip-format": "{ifname} via {gwaddr}",
