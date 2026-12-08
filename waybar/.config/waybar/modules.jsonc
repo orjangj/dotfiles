@@ -82,7 +82,9 @@
     },
 
     "network": {
-        "format-wifi": " {signalStrength}%",
+        // md-wifi_strength_* glyphs: fa-wifi overflows its advance and covers the space
+        "format-wifi": "{icon} {signalStrength}%",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
         "format-ethernet": "󰈀",
         "format-linked": "󰈀 No IP",
         "format-disconnected": "󰖪",
