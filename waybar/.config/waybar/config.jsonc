@@ -13,9 +13,7 @@
     ],
     "modules-center": [
         "clock",
-        "hyprland/language",
-        "custom/updates",
-        "custom/firmware"
+        "hyprland/language"
     ],
     "modules-right": [
         "tray",
@@ -27,6 +25,8 @@
         "modules": [
             "privacy",
             "custom/failed",
+            "custom/updates",
+            "custom/firmware",
             "custom/reboot",
             "disk",
             "temperature",
