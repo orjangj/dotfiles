@@ -165,6 +165,44 @@
         ]
     },
 
+    // Hidden unless an update needs a reboot; see the script
+    "custom/reboot": {
+        "exec": "~/.config/waybar/scripts/reboot-status.sh",
+        "return-type": "json",
+        "interval": 3600,
+        "signal": 11,
+        "tooltip": true
+    },
+
+    // Hidden unless a system or user unit has failed; see the script
+    "custom/failed": {
+        "exec": "~/.config/waybar/scripts/failed-units.sh",
+        "return-type": "json",
+        "interval": 60,
+        "tooltip": true
+    },
+
+    // Hidden until / is 90% full
+    "disk": {
+        "path": "/",
+        "states": {
+            "warning": 90,
+            "critical": 95
+        },
+        "format": "",
+        "format-warning": "󰋊 {percentage_used}%",
+        "format-critical": "󰋊 {percentage_used}%"
+    },
+
+    // Hidden until the CPU package reaches 90°C; coretemp's own limit is 100°C
+    "temperature": {
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 90,
+        "format": "",
+        "format-critical": "󰔏 {temperatureC}°C"
+    },
+
     "custom/notification": {
         "exec": "swaync-client --subscribe-waybar",
         "return-type": "json",

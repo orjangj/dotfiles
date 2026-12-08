@@ -16,3 +16,4 @@ run_in_terminal() {
 run_in_terminal "$cmd"
 
 pkill -RTMIN+8 waybar
+pkill -RTMIN+11 waybar

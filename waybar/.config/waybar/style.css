@@ -84,6 +84,10 @@ tooltip label {
 #custom-notification,
 #custom-vpn,
 #custom-idle,
+#custom-failed,
+#custom-reboot,
+#disk,
+#temperature,
 #privacy,
 #bluetooth,
 #network,
@@ -101,6 +105,17 @@ tooltip label {
 /* Screen shared or microphone live */
 #privacy-item {
   color: @red;
+}
+
+#custom-failed,
+#disk.critical,
+#temperature.critical {
+  color: @red;
+}
+
+#custom-reboot,
+#disk.warning {
+  color: @orange;
 }
 
 #custom-updates.updates-available,

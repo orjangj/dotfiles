@@ -26,6 +26,10 @@
         "orientation": "horizontal",
         "modules": [
             "privacy",
+            "custom/failed",
+            "custom/reboot",
+            "disk",
+            "temperature",
             "custom/idle",
             "custom/vpn",
             "network",
