@@ -82,12 +82,25 @@ tooltip label {
 #custom-updates,
 #custom-firmware,
 #custom-notification,
+#custom-vpn,
+#custom-idle,
+#privacy,
 #bluetooth,
 #network,
 #pulseaudio,
 #battery {
   color: @text;
   padding: 0 8px;
+}
+
+/* Something blocks screen lock: easy to forget, so it stands out */
+#custom-idle {
+  color: @yellow;
+}
+
+/* Screen shared or microphone live */
+#privacy-item {
+  color: @red;
 }
 
 #custom-updates.updates-available,

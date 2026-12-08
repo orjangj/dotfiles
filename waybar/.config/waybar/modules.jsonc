@@ -137,6 +137,34 @@
         "tooltip": true
     },
 
+    // Hidden unless a VPN tunnel is up; see the script for what counts
+    "custom/vpn": {
+        "exec": "~/.config/waybar/scripts/vpn-status.sh",
+        "return-type": "json",
+        "restart-interval": 5,
+        "tooltip": true
+    },
+
+    // Hidden unless something blocks idle (screen lock and blanking); click
+    // switches off the swaync idle toggle. See the script for details
+    "custom/idle": {
+        "exec": "~/.config/waybar/scripts/idle-status.sh",
+        "return-type": "json",
+        "interval": 5,
+        "on-click": "SWAYNC_TOGGLE_STATE=false ~/.config/swaync/scripts/toggle.sh idle",
+        "signal": 10,
+        "tooltip": true
+    },
+
+    // Hidden unless the screen is shared or a microphone is recording
+    "privacy": {
+        "icon-size": 16,
+        "modules": [
+            { "type": "screenshare" },
+            { "type": "audio-in" }
+        ]
+    },
+
     "custom/notification": {
         "exec": "swaync-client --subscribe-waybar",
         "return-type": "json",

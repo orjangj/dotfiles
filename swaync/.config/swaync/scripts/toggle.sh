@@ -29,8 +29,10 @@ dnd)
 idle)
     # hypridle honours systemd idle inhibitors
     get() { pgrep -f "$inhibitor"; }
-    on() { setsid -f systemd-inhibit --what=idle --who=swaync --why="Control center" sleep infinity; }
-    off() { pkill -f "$inhibitor"; }
+    # RTMIN+10 refreshes waybar's custom/idle module now instead of at its next poll;
+    # the sleep gives systemd-inhibit time to take the lock
+    on() { setsid -f systemd-inhibit --what=idle --who=swaync --why="Control center" sleep infinity; sleep 0.2; pkill -RTMIN+10 waybar; }
+    off() { pkill -f "$inhibitor"; pkill -RTMIN+10 waybar; }
     ;;
 power-saver | balanced | performance)
     get() { [ "$(ppd get-property)" = "s \"$1\"" ]; }

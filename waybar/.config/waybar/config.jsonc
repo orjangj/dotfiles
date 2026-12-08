@@ -25,6 +25,9 @@
     "group/status": {
         "orientation": "horizontal",
         "modules": [
+            "privacy",
+            "custom/idle",
+            "custom/vpn",
             "network",
             "bluetooth",
             "pulseaudio",
