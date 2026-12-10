@@ -4,10 +4,10 @@ tags
 .vagrant
 .roles
 ansible_collections
-build/
+build
 out*/
-venv/
-.venv/
+venv
+.venv
 .vault_pass.txt
 .become_pass.txt
 .env
@@ -16,3 +16,4 @@ venv/
 TODO.md
 
 **/.claude/settings.local.json
+**/.claude/worktrees
