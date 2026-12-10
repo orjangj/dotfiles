@@ -1,5 +1,5 @@
 configuration {
-    font: "Hack 11";
+    font: "Ubuntu Nerd Font 11";
     show-icons: false;
     drun-display-format: "{name}";
     display-drun: "Apps";
