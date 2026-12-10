@@ -34,7 +34,6 @@ float_center("updates", { title = "^(System Update|Firmware Update)$" }, "monito
 float_center("qemu", { class = "qemu" }, "monitor_w*0.9 monitor_h*0.9", { workspace = "4" })
 float_center("virt-viewer", { class = "virt-viewer" }, "monitor_w*0.9 monitor_h*0.9", { workspace = "4" })
 
-hl.window_rule({ name = "forticlient", match = { class = "^FortiClient$" }, float = true })
 hl.window_rule({ name = "vncviewer", match = { class = "^Vncviewer$" }, float = true })
 
 hl.window_rule({ name = "slack", match = { class = "Slack" }, workspace = "3" })

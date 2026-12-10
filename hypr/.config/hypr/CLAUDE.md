@@ -70,4 +70,4 @@ Nord palette is used consistently throughout (`conf/colors.lua`). Key values:
 
 ## Window Rules
 
-Defined in `conf/window.lua`. Currently floating: `btop`, `todo`, `notes`, `nmtui` (foot titles), Qalculate!, the `tinker` picker (foot app-id `tinker-picker`), Volume Control, file dialogs, update windows, VNC, FortiClient. QEMU and virt-viewer windows go to workspace 4, Slack to workspace 3.
+Defined in `conf/window.lua`. Currently floating: `btop`, `todo`, `notes`, `nmtui` (foot titles), Qalculate!, the `tinker` picker (foot app-id `tinker-picker`), Volume Control, file dialogs, update windows, VNC. QEMU and virt-viewer windows go to workspace 4, Slack to workspace 3.
