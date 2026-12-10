@@ -48,7 +48,6 @@ bind(mod .. " + L", hl.dsp.layout("mfact +0.05"), "Grow master area", { repeatin
 bind(mod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }), "Maximize window")
 bind(mod .. " + N", exec(s.notifications), "Notification panel")
 bind(mod .. " + Q", exec(s.screenlock), "Lock screen")
-bind(mod .. " + S", exec(s.keybindings), "Show keybindings")
 bind(mod .. " + T", exec(s.tools_menu), "Tools menu")
 bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }), "Toggle floating")
 bind(mod .. " + RETURN", exec(s.terminal), "Terminal")

@@ -28,7 +28,6 @@ s.filemngr = "thunar"
 
 s.statusbar_toggle = "killall -SIGUSR1 " .. s.statusbar
 
-s.keybindings = "$HOME/.config/hypr/scripts/keybindings.sh"
 s.tools_menu = "$HOME/.config/hypr/scripts/tools_menu.sh"
 s.power_menu = "$HOME/.config/hypr/scripts/power_menu.sh"
 
