@@ -14,19 +14,22 @@ s.clipboard = [[cliphist list | rofi -dmenu -i -p Clipboard -display-columns 2 |
 s.screenlock = "hyprlock"
 s.notifications = "swaync-client --toggle-panel --skip-wait"
 
-s.editor = s.terminal
-    .. [[ --title nvim -- ]]
+-- prodev opens the tmux workspace (nvim, claude, shell) of a repository in
+-- ~/projects/git. The fzf picker runs in a floating terminal (window rule
+-- "prodev-picker" in conf/window.lua), which then starts the workspace in a
+-- normal, tiled terminal and closes.
+s.workspace = s.terminal
+    .. [[ --app-id prodev-picker -- ]]
     .. s.shell
-    .. [[ -i -c "cd ~/projects/git; cd \$(ls | fzf --no-height --reverse --select-1 --exit-0 --preview 'tree -C {} | head -200'); nvim"]]
+    .. [[ -c 'repo=$($HOME/.local/bin/prodev --pick); [ -n "$repo" ] && setsid -f ]]
+    .. s.terminal
+    .. [[ --title prodev -- $HOME/.local/bin/prodev "$repo" >/dev/null 2>&1']]
 s.filemngr = "thunar"
-s.todo = s.terminal .. [[ --title todo -- ]] .. s.shell .. [[ -i -c "nvim -c ':cd ~/notes' -c ':edit ~/notes/todo.md'"]]
-s.btop = s.terminal .. [[ --title btop -- ]] .. s.shell .. [[ -i -c "btop"]]
-s.calculator = s.terminal .. [[ --title qalc -- qalc]]
-s.hyprconfig = s.terminal .. [[ --title hyprcfg -- ]] .. s.shell .. [[ -i -c "cd ~/.config/hypr; nvim"]]
 
 s.statusbar_toggle = "killall -SIGUSR1 " .. s.statusbar
 
-s.keybindings = s.terminal .. [[ --title keybindings -- bash -c "$HOME/.config/hypr/scripts/keybindings.sh"]]
+s.keybindings = "$HOME/.config/hypr/scripts/keybindings.sh"
+s.tools_menu = "$HOME/.config/hypr/scripts/tools_menu.sh"
 s.power_menu = "$HOME/.config/hypr/scripts/power_menu.sh"
 
 return s

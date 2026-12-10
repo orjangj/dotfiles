@@ -1,42 +1,66 @@
 local s = require("conf.settings")
 local mod = s.mod
 
+-- Dispatchers by binding, written as scripts/keybindings.sh prints it
+-- ("SUPER+SHIFT+B"). The script runs the chosen bind with
+--   hyprctl dispatch 'require("conf.keybindings").dispatchers["SUPER+SHIFT+B"]'
+-- Mouse binds (drag, resize) are left out: they need a held button.
+local dispatchers = {}
+
+local function binding_name(keys)
+    local mods, key = {}, nil
+    for part in keys:gmatch("[^+%s]+") do
+        part = part:upper()
+        if part == "SUPER" or part == "SHIFT" or part == "CTRL" or part == "ALT" then
+            mods[part] = true
+        else
+            key = part
+        end
+    end
+    local name = ""
+    for _, modifier in ipairs({ "SUPER", "SHIFT", "CTRL", "ALT" }) do
+        if mods[modifier] then
+            name = name .. modifier .. "+"
+        end
+    end
+    return name .. key
+end
+
 local function bind(keys, dispatcher, description, opts)
     opts = opts or {}
     opts.description = description
     hl.bind(keys, dispatcher, opts)
+    if not opts.mouse then
+        dispatchers[binding_name(keys)] = dispatcher
+    end
 end
 
 local exec = hl.dsp.exec_cmd
 
 bind(mod .. " + B", exec(s.browser), "Browser")
-bind(mod .. " + C", exec(s.hyprconfig), "Edit Hyprland config")
 bind(mod .. " + D", exec(s.menu), "App launcher")
-bind(mod .. " + E", exec(s.editor), "Editor (project picker)")
-bind(mod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }), "Maximize window")
-bind(mod .. " + H", hl.dsp.window.resize({ x = -40, y = 0, relative = true }), "Shrink window")
+bind(mod .. " + E", exec(s.workspace), "Dev workspace (project picker)")
+bind(mod .. " + F", exec(s.filemngr), "File manager")
+bind(mod .. " + H", hl.dsp.layout("mfact -0.05"), "Shrink master area", { repeating = true })
 bind(mod .. " + J", hl.dsp.window.cycle_next({ next = false }), "Focus previous window")
 bind(mod .. " + K", hl.dsp.window.cycle_next(), "Focus next window")
-bind(mod .. " + L", hl.dsp.window.resize({ x = 40, y = 0, relative = true }), "Grow window")
-bind(mod .. " + M", exec(s.calculator), "Calculator")
+bind(mod .. " + L", hl.dsp.layout("mfact +0.05"), "Grow master area", { repeating = true })
+bind(mod .. " + M", hl.dsp.window.fullscreen({ mode = "maximized" }), "Maximize window")
 bind(mod .. " + N", exec(s.notifications), "Notification panel")
 bind(mod .. " + Q", exec(s.screenlock), "Lock screen")
 bind(mod .. " + S", exec(s.keybindings), "Show keybindings")
-bind(mod .. " + T", exec(s.todo), "Todo")
+bind(mod .. " + T", exec(s.tools_menu), "Tools menu")
 bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }), "Toggle floating")
 bind(mod .. " + RETURN", exec(s.terminal), "Terminal")
-bind(mod .. " + TAB", exec(s.statusbar_toggle), "Toggle status bar")
+bind(mod .. " + TAB", hl.dsp.focus({ workspace = "previous" }), "Previous workspace")
 
+bind(mod .. " + SHIFT + B", exec(s.statusbar_toggle), "Toggle status bar")
 bind(mod .. " + SHIFT + C", hl.dsp.window.close(), "Close window")
-bind(mod .. " + SHIFT + E", exec(s.filemngr), "File manager")
-bind(mod .. " + SHIFT + F", exec(s.screenshot .. " region"), "Screenshot (region)")
-bind(mod .. " + SHIFT + T", exec(s.btop), "btop")
 bind(mod .. " + SHIFT + V", exec(s.clipboard), "Clipboard history")
 
 bind("Print", exec(s.screenshot .. " output"), "Screenshot (monitor)")
 bind("SHIFT + Print", exec(s.screenshot .. " region"), "Screenshot (region)")
 bind("CTRL + Print", exec(s.screenshot .. " window"), "Screenshot (window)")
-bind("XF86Calculator", exec(s.calculator), "Calculator")
 bind(mod .. " + SHIFT + Q", exec(s.power_menu), "Power menu")
 bind(mod .. " + SHIFT + RETURN", hl.dsp.layout("swapwithmaster"), "Swap with master")
 
@@ -74,3 +98,5 @@ bind(
     { repeating = true }
 )
 bind("XF86MonBrightnessUp", exec("~/.config/hypr/scripts/brightness.sh up"), "Brightness up", { repeating = true })
+
+return { dispatchers = dispatchers }

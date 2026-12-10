@@ -29,8 +29,8 @@ Scripts in `scripts/` are plain shell scripts with no dependencies to install.
 
 - `s.mod` — modifier key (SUPER)
 - `s.terminal` — `foot`
-- `s.editor` — chains `fzf` (project selection from `~/projects/git`) → `nvim` in the terminal
-- `s.browser`, `s.menu`, `s.todo`, `s.screenlock` — application/script shortcuts
+- `s.workspace` — `prodev --pick` in a floating terminal (`fzf` project selection from `~/projects/git`), then `prodev <repo>` in a tiled terminal: the repo's tmux workspace (nvim, claude, shell)
+- `s.browser`, `s.menu`, `s.tools_menu`, `s.screenlock` — application/script shortcuts
 
 ### Modular Config Responsibilities
 
@@ -48,8 +48,9 @@ Scripts in `scripts/` are plain shell scripts with no dependencies to install.
 ### Scripts
 
 - `scripts/power_menu.sh` — `rofi` menu for lock/logout/suspend/reboot/shutdown
+- `scripts/tools_menu.sh` — `rofi` menu for rarely used tools (`SUPER+T`): todo, notes, btop, calculator, network, bluetooth, volume, VMs, keybindings. A machine adds its own entries in `local/tools`, one `Label|command` per line
 - `scripts/vm_menu.sh` — `rofi` menu to start/stop quickemu VMs (swaync panel VM button)
-- `scripts/keybindings.sh` — fzf list of binds from `hyprctl binds -j` (binding + description)
+- `scripts/keybindings.sh` — `rofi` list of binds from `hyprctl binds -j` (binding + description); Enter runs the bind through the `dispatchers` table that `conf/keybindings.lua` returns
 - `scripts/hyprlock_battery_status.sh` — outputs battery string for `hyprlock` display (returns empty on desktop)
 
 ### Lock Screen & Idle
@@ -69,4 +70,4 @@ Nord palette is used consistently throughout (`conf/colors.lua`). Key values:
 
 ## Window Rules
 
-Defined in `conf/window.lua`. Currently floating: `btop`, `todo`, `keybindings` (foot titles), Volume Control, file dialogs, update windows, VNC, FortiClient. QEMU and virt-viewer windows go to workspace 4, Slack to workspace 3.
+Defined in `conf/window.lua`. Currently floating: `btop`, `todo`, `notes`, `nmtui` (foot titles), Qalculate!, the `prodev` picker (foot app-id `prodev-picker`), Volume Control, file dialogs, update windows, VNC, FortiClient. QEMU and virt-viewer windows go to workspace 4, Slack to workspace 3.
