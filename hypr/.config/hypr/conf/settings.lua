@@ -14,16 +14,16 @@ s.clipboard = [[cliphist list | rofi -dmenu -i -p Clipboard -display-columns 2 |
 s.screenlock = "hyprlock"
 s.notifications = "swaync-client --toggle-panel --skip-wait"
 
--- prodev opens the tmux workspace (nvim, claude, shell) of a repository in
+-- tinker opens the tmux workspace (nvim, claude, shell) of a repository in
 -- ~/projects/git. The fzf picker runs in a floating terminal (window rule
--- "prodev-picker" in conf/window.lua), which then starts the workspace in a
+-- "tinker-picker" in conf/window.lua), which then starts the workspace in a
 -- normal, tiled terminal and closes.
 s.workspace = s.terminal
-    .. [[ --app-id prodev-picker -- ]]
+    .. [[ --app-id tinker-picker -- ]]
     .. s.shell
-    .. [[ -c 'repo=$($HOME/.local/bin/prodev --pick); [ -n "$repo" ] && setsid -f ]]
+    .. [[ -c 'repo=$($HOME/.local/bin/tinker --pick); [ -n "$repo" ] && setsid -f ]]
     .. s.terminal
-    .. [[ --title prodev -- $HOME/.local/bin/prodev "$repo" >/dev/null 2>&1']]
+    .. [[ --title tinker -- $HOME/.local/bin/tinker "$repo" >/dev/null 2>&1']]
 s.filemngr = "thunar"
 
 s.statusbar_toggle = "killall -SIGUSR1 " .. s.statusbar

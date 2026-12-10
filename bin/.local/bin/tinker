@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# prodev — project dev workspace in tmux.
+# tinker — project dev workspace in tmux.
 #
-#   prodev            pick a repository under $PRODEV_ROOT with fzf
-#   prodev <repo>     a repository name under $PRODEV_ROOT, or a path
-#   prodev --pick     only pick: print the repository name and exit
+#   tinker            pick a repository under $TINKER_ROOT with fzf
+#   tinker <repo>     a repository name under $TINKER_ROOT, or a path
+#   tinker --pick     only pick: print the repository name and exit
 #
 # --pick is for a desktop keybinding that shows the picker in a small floating
 # terminal and then opens the workspace in a normal one.
 #
-# The session is named after the repository. Running prodev again attaches.
+# The session is named after the repository. Running tinker again attaches.
 # The picker lists the repositories you opened most recently first.
 #
 # Every session has a "code" window: nvim on the left, claude on the right.
@@ -17,11 +17,11 @@
 #
 # Config
 #
-# A config is a bash file in ~/.config/prodev, named after the repository
+# A config is a bash file in ~/.config/tinker, named after the repository
 # directory: ~/projects/git/tern-fw uses tern-fw.sh. A second clone under
 # another directory name falls back to the name in its origin URL.
 #
-# prodev runs the config after it has created the "code" window, and once more
+# tinker runs the config after it has created the "code" window, and once more
 # in the background process that opens watched panes. The config calls two
 # functions:
 #
@@ -42,24 +42,24 @@
 
 set -o nounset -o errexit -o pipefail
 
-ROOT="${PRODEV_ROOT:-$HOME/projects/git}"
-CONF_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/prodev"
-HISTORY="${XDG_STATE_HOME:-$HOME/.local/state}/prodev/history"
+ROOT="${TINKER_ROOT:-$HOME/projects/git}"
+CONF_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/tinker"
+HISTORY="${XDG_STATE_HOME:-$HOME/.local/state}/tinker/history"
 CLAUDE_WIDTH=35%
 MAIN_WIDTH=40%
 POLL_SECONDS=1
 
-# State shared with the config functions. The PD_ prefix keeps it clear of
+# State shared with the config functions. The TK_ prefix keeps it clear of
 # variables a config sets for itself.
-PD_SESSION=
-PD_REPO=
-PD_MODE=create  # "create" builds windows and panes; "watch" only collects PD_WATCHED
-PD_WINDOW=      # window the next pane goes to
-PD_FIRST_PANE=  # that window's initial pane, until a pane call has used it
-PD_WATCHED=()   # "<window>|<path>|<command>" for every pane --watch
+TK_SESSION=
+TK_REPO=
+TK_MODE=create  # "create" builds windows and panes; "watch" only collects TK_WATCHED
+TK_WINDOW=      # window the next pane goes to
+TK_FIRST_PANE=  # that window's initial pane, until a pane call has used it
+TK_WATCHED=()   # "<window>|<path>|<command>" for every pane --watch
 
 die() {
-    echo "prodev: $*" >&2
+    echo "tinker: $*" >&2
     exit 1
 }
 
@@ -85,20 +85,20 @@ conf_file() {
 
 # --- Functions a config calls -------------------------------------------------
 
-# A mistake in a config is reported and skipped. It must not end prodev, which
+# A mistake in a config is reported and skipped. It must not end tinker, which
 # would leave a half-built session behind.
 conf_error() {
-    echo "prodev: $*" >&2
+    echo "tinker: $*" >&2
 }
 
 window() {
     [ $# -eq 1 ] || { conf_error "window: expected one name"; return 1; }
-    PD_WINDOW=$1
-    [ "$PD_MODE" = create ] || return 0
-    PD_FIRST_PANE=$(tmux new-window -d -t "=$PD_SESSION" -n "$1" -c "$PD_REPO" -P -F '#{pane_id}')
-    tmux set-option -w -t "$PD_FIRST_PANE" main-pane-width "$MAIN_WIDTH"
-    tmux set-option -w -t "$PD_FIRST_PANE" pane-border-status top
-    tmux set-option -w -t "$PD_FIRST_PANE" pane-border-format ' #{?#{@prodev_label},#{@prodev_label},shell} '
+    TK_WINDOW=$1
+    [ "$TK_MODE" = create ] || return 0
+    TK_FIRST_PANE=$(tmux new-window -d -t "=$TK_SESSION" -n "$1" -c "$TK_REPO" -P -F '#{pane_id}')
+    tmux set-option -w -t "$TK_FIRST_PANE" main-pane-width "$MAIN_WIDTH"
+    tmux set-option -w -t "$TK_FIRST_PANE" pane-border-status top
+    tmux set-option -w -t "$TK_FIRST_PANE" pane-border-format ' #{?#{@tinker_label},#{@tinker_label},shell} '
 }
 
 pane() {
@@ -108,20 +108,20 @@ pane() {
         path=$2
         shift 2
     fi
-    [ -n "$PD_WINDOW" ] || { conf_error "pane: no window yet, call 'window <name>' first"; return 1; }
+    [ -n "$TK_WINDOW" ] || { conf_error "pane: no window yet, call 'window <name>' first"; return 1; }
 
     if [ -n "$path" ]; then
-        PD_WATCHED+=("$PD_WINDOW|$path|$*")
+        TK_WATCHED+=("$TK_WINDOW|$path|$*")
         return 0
     fi
-    [ "$PD_MODE" = create ] || return 0
+    [ "$TK_MODE" = create ] || return 0
 
     local target
-    if [ -n "$PD_FIRST_PANE" ]; then
-        target=$PD_FIRST_PANE
-        PD_FIRST_PANE=
+    if [ -n "$TK_FIRST_PANE" ]; then
+        target=$TK_FIRST_PANE
+        TK_FIRST_PANE=
     else
-        target=$(add_pane "$PD_WINDOW")
+        target=$(add_pane "$TK_WINDOW")
     fi
     run_in_pane "$target" "$*"
 }
@@ -131,38 +131,38 @@ pane() {
 # Split a new pane off the last pane of a window and print its id.
 add_pane() {
     local window=$1 last pane
-    last=$(tmux list-panes -t "=$PD_SESSION:$window" -F '#{pane_id}' | tail -n 1)
-    pane=$(tmux split-window -d -v -t "$last" -c "$PD_REPO" -P -F '#{pane_id}')
-    tmux select-layout -t "=$PD_SESSION:$window" main-vertical
+    last=$(tmux list-panes -t "=$TK_SESSION:$window" -F '#{pane_id}' | tail -n 1)
+    pane=$(tmux split-window -d -v -t "$last" -c "$TK_REPO" -P -F '#{pane_id}')
+    tmux select-layout -t "=$TK_SESSION:$window" main-vertical
     printf '%s' "$pane"
 }
 
 run_in_pane() {
     local pane=$1 command=$2
     [ -n "$command" ] || return 0
-    tmux set-option -p -t "$pane" @prodev_label "${command%% *}"
+    tmux set-option -p -t "$pane" @tinker_label "${command%% *}"
     tmux send-keys -l -t "$pane" "$command"
     tmux send-keys -t "$pane" C-m
 }
 
 # Open the pane of every watched path that exists and has none yet. A pane
-# stays when its path goes away again. Panes are told apart by @prodev_watch.
+# stays when its path goes away again. Panes are told apart by @tinker_watch.
 open_watched() {
     local entry window path command open pane
-    for entry in "${PD_WATCHED[@]}"; do
+    for entry in "${TK_WATCHED[@]}"; do
         window=${entry%%|*}
         entry=${entry#*|}
         path=${entry%%|*}
         command=${entry#*|}
         [ -e "$path" ] || continue
-        open=$(tmux list-panes -t "=$PD_SESSION:$window" -F '#{@prodev_watch}' 2>/dev/null) || continue
+        open=$(tmux list-panes -t "=$TK_SESSION:$window" -F '#{@tinker_watch}' 2>/dev/null) || continue
         if grep -qxF -- "$path" <<<"$open"; then
             continue
         fi
         pane=$(add_pane "$window")
-        tmux set-option -p -t "$pane" @prodev_watch "$path"
+        tmux set-option -p -t "$pane" @tinker_watch "$path"
         run_in_pane "$pane" "$command"
-        tmux set-option -p -t "$pane" @prodev_label "$(basename "$path")"
+        tmux set-option -p -t "$pane" @tinker_label "$(basename "$path")"
     done
 }
 
@@ -172,7 +172,7 @@ open_watched() {
 # without the windows that failed.
 load_conf() {
     local conf
-    conf=$(conf_file "$PD_REPO")
+    conf=$(conf_file "$TK_REPO")
     [ -n "$conf" ] || return 1
     # shellcheck source=/dev/null
     source "$conf" || true
@@ -181,23 +181,23 @@ load_conf() {
 create_session() {
     local nvim_pane claude_pane errors
 
-    nvim_pane=$(tmux new-session -d -s "$PD_SESSION" -n code -c "$PD_REPO" -P -F '#{pane_id}')
-    claude_pane=$(tmux split-window -h -l "$CLAUDE_WIDTH" -t "$nvim_pane" -c "$PD_REPO" -P -F '#{pane_id}')
+    nvim_pane=$(tmux new-session -d -s "$TK_SESSION" -n code -c "$TK_REPO" -P -F '#{pane_id}')
+    claude_pane=$(tmux split-window -h -l "$CLAUDE_WIDTH" -t "$nvim_pane" -c "$TK_REPO" -P -F '#{pane_id}')
     tmux send-keys -t "$nvim_pane" 'nvim' C-m
     tmux send-keys -t "$claude_pane" 'claude --continue || claude' C-m
 
     errors=$(mktemp)
     if ! load_conf 2>"$errors"; then
-        tmux new-window -d -t "=$PD_SESSION" -n shell -c "$PD_REPO"
+        tmux new-window -d -t "=$TK_SESSION" -n shell -c "$TK_REPO"
     fi
-    if [ ${#PD_WATCHED[@]} -gt 0 ]; then
+    if [ ${#TK_WATCHED[@]} -gt 0 ]; then
         open_watched
-        setsid -f "$0" --watcher "$PD_SESSION" "$PD_REPO" >/dev/null 2>&1
+        setsid -f "$0" --watcher "$TK_SESSION" "$TK_REPO" >/dev/null 2>&1
     fi
     tmux select-pane -t "$claude_pane"
 
     if [ -s "$errors" ]; then
-        echo "prodev: errors in $(conf_file "$PD_REPO"):" >&2
+        echo "tinker: errors in $(conf_file "$TK_REPO"):" >&2
         cat "$errors" >&2
         read -r -p "Press Enter to attach anyway. " _ || true
     fi
@@ -206,15 +206,15 @@ create_session() {
 
 # Runs detached for as long as the session exists.
 watcher() {
-    PD_MODE=watch
+    TK_MODE=watch
     load_conf 2>/dev/null || return 0
-    while tmux has-session -t "=$PD_SESSION" 2>/dev/null; do
+    while tmux has-session -t "=$TK_SESSION" 2>/dev/null; do
         open_watched
         sleep "$POLL_SECONDS"
     done
 }
 
-# The picker lists the repositories opened through prodev first, most recent
+# The picker lists the repositories opened through tinker first, most recent
 # on top, then the rest by name. $HISTORY holds one repository name per line.
 remember() {
     local name=$1 tmp
@@ -256,22 +256,22 @@ pick_repo() {
         else
             printf '%s\t-\n' "$name"
         fi
-    done | column -t -s $'\t' | fzf --prompt='prodev> ' --reverse --no-info --tiebreak=index | cut -d' ' -f1
+    done | column -t -s $'\t' | fzf --prompt='tinker> ' --reverse --no-info --tiebreak=index | cut -d' ' -f1
 }
 
 attach_session() {
     if [ -n "${TMUX:-}" ]; then
-        exec tmux switch-client -t "=$PD_SESSION"
+        exec tmux switch-client -t "=$TK_SESSION"
     fi
-    exec tmux attach -t "=$PD_SESSION"
+    exec tmux attach -t "=$TK_SESSION"
 }
 
 main() {
     local repo
 
     if [ "${1:-}" = --watcher ]; then
-        PD_SESSION=$2
-        PD_REPO=$3
+        TK_SESSION=$2
+        TK_REPO=$3
         watcher
         return
     fi
@@ -295,13 +295,13 @@ main() {
     esac
 
     [ -d "$repo" ] || die "no such directory: $repo"
-    PD_REPO=$(cd "$repo" && pwd)
-    PD_SESSION=$(session_name "$PD_REPO")
-    if [ "$(dirname "$PD_REPO")" = "$(cd "$ROOT" && pwd)" ]; then
-        remember "$(basename "$PD_REPO")"
+    TK_REPO=$(cd "$repo" && pwd)
+    TK_SESSION=$(session_name "$TK_REPO")
+    if [ "$(dirname "$TK_REPO")" = "$(cd "$ROOT" && pwd)" ]; then
+        remember "$(basename "$TK_REPO")"
     fi
 
-    if ! tmux has-session -t "=$PD_SESSION" 2>/dev/null; then
+    if ! tmux has-session -t "=$TK_SESSION" 2>/dev/null; then
         create_session
     fi
     attach_session
