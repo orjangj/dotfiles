@@ -95,6 +95,9 @@ tooltip label {
 #battery {
   color: @text;
   padding: 0 8px;
+  /* The GTK theme fills widgets of class "warning" (battery, disk) */
+  background-color: transparent;
+  background-image: none;
 }
 
 /* Something blocks screen lock: easy to forget, so it stands out */
