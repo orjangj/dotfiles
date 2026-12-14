@@ -15,7 +15,7 @@ s.screenlock = "hyprlock"
 s.notifications = "swaync-client --toggle-panel --skip-wait"
 
 -- tinker opens the tmux workspace (nvim, claude, shell) of a repository in
--- ~/projects/git. The fzf picker runs in a floating terminal (window rule
+-- ~/projects/git or listed in ~/.config/tinker/projects. The fzf picker runs in a floating terminal (window rule
 -- "tinker-picker" in conf/window.lua), which then starts the workspace in a
 -- normal, tiled terminal and closes.
 s.workspace = s.terminal

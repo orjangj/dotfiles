@@ -29,7 +29,7 @@ Scripts in `scripts/` are plain shell scripts with no dependencies to install.
 
 - `s.mod` — modifier key (SUPER)
 - `s.terminal` — `foot`
-- `s.workspace` — `tinker --pick` in a floating terminal (`fzf` project selection from `~/projects/git`), then `tinker <repo>` in a tiled terminal: the repo's tmux workspace (nvim, claude, shell)
+- `s.workspace` — `tinker --pick` in a floating terminal (`fzf` project selection from `~/projects/git` and the directories in `~/.config/tinker/projects`), then `tinker <repo>` in a tiled terminal: the repo's tmux workspace (nvim, claude, shell)
 - `s.browser`, `s.menu`, `s.tools_menu`, `s.screenlock` — application/script shortcuts
 
 ### Modular Config Responsibilities
@@ -48,7 +48,7 @@ Scripts in `scripts/` are plain shell scripts with no dependencies to install.
 ### Scripts
 
 - `scripts/power_menu.sh` — `rofi` menu for lock/logout/suspend/reboot/shutdown
-- `scripts/tools_menu.sh` — `rofi` menu for rarely used tools (`SUPER+T`): todo, notes, btop, calculator, network, bluetooth, volume, VMs, keybindings. A machine adds its own entries in `local/tools`, one `Label|command` per line
+- `scripts/tools_menu.sh` — `rofi` menu for rarely used tools (`SUPER+T`): btop, calculator, network, bluetooth, volume, VMs, keybindings. A machine adds its own entries in `local/tools`, one `Label|command` per line
 - `scripts/vm_menu.sh` — `rofi` menu to start/stop quickemu VMs (swaync panel VM button)
 - `scripts/keybindings.sh` — `rofi` list of binds from `hyprctl binds -j` (binding + description); Enter runs the bind through the `dispatchers` table that `conf/keybindings.lua` returns
 - `scripts/hyprlock_battery_status.sh` — outputs battery string for `hyprlock` display (returns empty on desktop)
@@ -70,4 +70,4 @@ Nord palette is used consistently throughout (`conf/colors.lua`). Key values:
 
 ## Window Rules
 
-Defined in `conf/window.lua`. Currently floating: `btop`, `todo`, `notes`, `nmtui` (foot titles), Qalculate!, the `tinker` picker (foot app-id `tinker-picker`), Volume Control, file dialogs, update windows, VNC. QEMU and virt-viewer windows go to workspace 4, Slack to workspace 3.
+Defined in `conf/window.lua`. Currently floating: `btop`, `nmtui` (foot titles), Qalculate!, the `tinker` picker (foot app-id `tinker-picker`), Volume Control, file dialogs, update windows, VNC. QEMU and virt-viewer windows go to workspace 4, Slack to workspace 3.

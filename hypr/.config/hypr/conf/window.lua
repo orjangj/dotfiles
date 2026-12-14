@@ -22,7 +22,7 @@ local function float_center(name, match, size, extra)
     hl.window_rule(rule)
 end
 
-float_center("tui-popups", { title = "^(btop|todo|notes)$" }, "monitor_w*0.8 monitor_h*0.8")
+float_center("btop", { title = "^btop$" }, "monitor_w*0.8 monitor_h*0.8")
 float_center("nmtui", { title = "^nmtui$" }, "monitor_w*0.35 monitor_h*0.45")
 float_center("qalculate", { class = "^qalculate-gtk$" }, "monitor_w*0.35 monitor_h*0.45")
 float_center("tinker-picker", { class = "^tinker-picker$" }, "monitor_w*0.35 monitor_h*0.45")

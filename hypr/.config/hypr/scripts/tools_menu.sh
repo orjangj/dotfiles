@@ -11,8 +11,6 @@ scripts="$HOME/.config/hypr/scripts"
 local_tools="$HOME/.config/hypr/local/tools"
 
 tools=(
-    "Todo|foot --title todo -- bash -i -c \"nvim -c ':cd ~/notes' -c ':edit ~/notes/todo.md'\""
-    "Notes|foot --title notes -- bash -i -c 'cd ~/notes && nvim'"
     "System monitor|foot --title btop -- bash -i -c btop"
     "Calculator|qalculate-gtk"
     # nmtui centers its dialog once; start it after the float rule has resized the window
