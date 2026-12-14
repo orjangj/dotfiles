@@ -2,7 +2,7 @@
 # tinker — project dev workspace in tmux.
 #
 #   tinker            pick a repository under $TINKER_ROOT with fzf
-#   tinker <repo>     a repository name under $TINKER_ROOT, or a path
+#   tinker <repo>     a name the picker lists, or a path
 #   tinker --pick     only pick: print the repository name and exit
 #
 # --pick is for a desktop keybinding that shows the picker in a small floating
@@ -10,6 +10,11 @@
 #
 # The session is named after the repository. Running tinker again attaches.
 # The picker lists the repositories you opened most recently first.
+#
+# Directories outside $TINKER_ROOT are listed too when they are named in
+# ~/.config/tinker/projects, one path per line. "~/" and "#" comments work:
+#
+#   ~/notes
 #
 # Every session has a "code" window: nvim on the left, claude on the right.
 # Without a config it also gets a "shell" window. A config replaces "shell"
@@ -44,6 +49,7 @@ set -o nounset -o errexit -o pipefail
 
 ROOT="${TINKER_ROOT:-$HOME/projects/git}"
 CONF_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/tinker"
+PROJECTS="$CONF_DIR/projects"
 HISTORY="${XDG_STATE_HOME:-$HOME/.local/state}/tinker/history"
 CLAUDE_WIDTH=35%
 MAIN_WIDTH=40%
@@ -229,12 +235,43 @@ remember() {
     mv "$tmp" "$HISTORY"
 }
 
+# Print the directories named in $PROJECTS that exist.
+extra_dirs() {
+    local line
+    [ -f "$PROJECTS" ] || return 0
+    while IFS= read -r line; do
+        # shellcheck disable=SC2088  # a literal "~/" from the file
+        case $line in
+        "" | "#"*) continue ;;
+        "~/"*) line="$HOME/${line#"~/"}" ;;
+        esac
+        if [ -d "$line" ]; then
+            printf '%s\n' "${line%/}"
+        fi
+    done <"$PROJECTS"
+}
+
+# Print the directory of a name the picker lists, or nothing.
+repo_dir() {
+    local name=$1 dir
+    if [ -e "$ROOT/$name/.git" ]; then
+        printf '%s' "$ROOT/$name"
+        return 0
+    fi
+    while IFS= read -r dir; do
+        if [ "$(basename "$dir")" = "$name" ]; then
+            printf '%s' "$dir"
+            return 0
+        fi
+    done < <(extra_dirs)
+}
+
 repo_names() {
     local dir name
     {
         if [ -f "$HISTORY" ]; then
             while IFS= read -r name; do
-                if [ -e "$ROOT/$name/.git" ]; then
+                if [ -n "$(repo_dir "$name")" ]; then
                     printf '%s\n' "$name"
                 fi
             done <"$HISTORY"
@@ -244,6 +281,9 @@ repo_names() {
                 basename "$dir"
             fi
         done
+        while IFS= read -r dir; do
+            basename "$dir"
+        done < <(extra_dirs)
     } | awk '!seen[$0]++'
 }
 
@@ -267,7 +307,7 @@ attach_session() {
 }
 
 main() {
-    local repo
+    local repo name listed
 
     if [ "${1:-}" = --watcher ]; then
         TK_SESSION=$2
@@ -288,17 +328,27 @@ main() {
     "")
         repo=$(pick_repo) || return 0
         [ -n "$repo" ] || return 0
-        repo="$ROOT/$repo"
         ;;
-    */* | . | ..) repo=$1 ;;
-    *) repo="$ROOT/$1" ;;
+    *) repo=$1 ;;
+    esac
+
+    # A name is looked up; anything else, or an unknown name, is a path.
+    case $repo in
+    */* | . | ..) ;;
+    *)
+        name=$repo
+        repo=$(repo_dir "$name")
+        [ -n "$repo" ] || repo="$ROOT/$name"
+        ;;
     esac
 
     [ -d "$repo" ] || die "no such directory: $repo"
     TK_REPO=$(cd "$repo" && pwd)
     TK_SESSION=$(session_name "$TK_REPO")
-    if [ "$(dirname "$TK_REPO")" = "$(cd "$ROOT" && pwd)" ]; then
-        remember "$(basename "$TK_REPO")"
+    name=$(basename "$TK_REPO")
+    listed=$(repo_dir "$name")
+    if [ -n "$listed" ] && [ "$(cd "$listed" && pwd)" = "$TK_REPO" ]; then
+        remember "$name"
     fi
 
     if ! tmux has-session -t "=$TK_SESSION" 2>/dev/null; then
