@@ -9,8 +9,8 @@ local dispatchers = {}
 
 local function binding_name(keys)
     local mods, key = {}, nil
-    for part in keys:gmatch("[^+%s]+") do
-        part = part:upper()
+    for token in keys:gmatch("[^+%s]+") do
+        local part = token:upper()
         if part == "SUPER" or part == "SHIFT" or part == "CTRL" or part == "ALT" then
             mods[part] = true
         else
