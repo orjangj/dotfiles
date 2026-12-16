@@ -114,6 +114,12 @@ tooltip label {
   color: @red;
 }
 
+/* An empty format leaves the disk module shown with no text, so its padding
+ * would still widen the pill below 90% used */
+#disk:not(.warning):not(.critical) {
+  padding: 0;
+}
+
 #custom-failed,
 #disk.critical,
 #temperature.critical {
